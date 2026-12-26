@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>航空发动机总装（Rolls-Royce Trent XWB）SOP 拆解与工艺规程要素提取</title>
+<style>
+:root{--ink:#16202b;--sub:#5b6b7c;--line:#d8e0e8;--bg:#f5f7fa;--card:#fff;
+--brand:#1f4e79;--warn:#8a5a00;--warnbg:#fff6e0;--na:#9aa7b4;--A:#1a7f4b;--B:#946200;--C:#a03a3a;}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:#fff;padding:28px 32px}
+header h1{margin:0 0 8px;font-size:24px}
+header .sub{opacity:.9;font-size:13px}
+.banner{background:var(--warnbg);border-left:5px solid #e0a100;color:var(--warn);
+padding:14px 20px;margin:0;line-height:1.7}
+.banner.howto{background:#eaf3fb;border-left-color:var(--brand);color:#1b3a57}
+main{max-width:1680px;margin:0 auto;padding:20px 24px 60px}
+h2{font-size:18px;margin:34px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--brand)}
+h3{font-size:16px;margin:26px 0 10px}
+h4{font-size:14px;margin:20px 0 8px;color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin-bottom:16px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px}
+.kv dt{color:var(--sub)} .kv dd{margin:0}
+ul{margin:6px 0;padding-left:20px} li{margin:3px 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.nav a{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 12px;
+text-decoration:none;color:var(--brand);font-size:13px}
+.nav a:hover{background:var(--brand);color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:10px 18px;min-width:120px}
+.stat b{display:block;font-size:22px;color:var(--brand)} .stat span{font-size:12px;color:var(--sub)}
+.op{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:18px}
+.opno{display:inline-block;background:var(--brand);color:#fff;border-radius:4px;padding:2px 9px;
+margin-right:10px;font-size:13px}
+.opmeta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--sub);font-size:12.5px;margin:8px 0 10px}
+.nature{background:#f0f5fa;border-left:4px solid var(--brand);padding:8px 12px;margin:8px 0;font-size:13px}
+.warn{background:var(--warnbg);border-left:4px solid #e0a100;padding:8px 12px;margin:8px 0;
+font-size:13px;color:var(--warn)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:12.5px}
+th{background:#eef3f8;color:var(--ink);text-align:left;padding:8px 9px;border-bottom:2px solid var(--line);
+position:sticky;top:0;font-weight:600}
+td{padding:8px 9px;border-bottom:1px solid #edf1f5;vertical-align:top}
+tbody tr:hover{background:#f7fafd}
+td.no{font-weight:700;color:var(--brand);white-space:nowrap}
+td.na,.na{color:var(--na)}
+td.small{font-size:11.5px;color:var(--sub)}
+td.val{font-family:Consolas,"Courier New",monospace;font-size:12px}
+.note{color:var(--sub);font-size:11.5px;margin-top:4px;border-top:1px dashed var(--line);padding-top:4px}
+.miss{margin:0;padding-left:16px} .miss li{margin:2px 0}
+.lbl{display:inline-block;min-width:38px;color:var(--brand);font-weight:600}
+.nt{margin-top:4px;font-size:11px;color:var(--sub)}
+.nt summary{cursor:pointer;color:var(--brand);font-size:11px}
+.nt div{margin-top:3px;padding-top:3px;border-top:1px dashed var(--line)}
+.prov{margin-top:5px;padding-top:4px;border-top:1px dotted var(--line);
+font-size:10.5px;color:var(--sub);line-height:1.55}
+.prov .lbl{min-width:56px;color:#6b7c8d}
+.opsum{background:#f3f7fb;border:1px solid var(--line);border-left:4px solid var(--brand);
+border-radius:4px;padding:10px 14px;margin:10px 0 12px}
+.opsumh{font-weight:600;color:var(--brand);font-size:12.5px;margin-bottom:6px}
+.sumgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 18px;
+font-size:12px;color:var(--sub)}
+.sumgrid .lbl{min-width:92px}
+.sumgrid .load{grid-column:1/-1;color:var(--warn)}
+.playbtn{display:inline-block;margin-top:5px;background:var(--brand);color:#fff;border:none;
+border-radius:3px;padding:3px 8px;font:11px "Microsoft YaHei",sans-serif;cursor:pointer}
+.playbtn:hover{background:#2f6ea8}
+.thumb{cursor:zoom-in}
+.thumb:hover img{outline:2px solid var(--brand)}
+#lb{position:fixed;inset:0;background:rgba(8,12,18,.96);display:none;z-index:9999;
+align-items:center;justify-content:center;flex-direction:column;padding:20px}
+#lb.on{display:flex}
+#lb .box{display:flex;flex-direction:column;align-items:center;max-width:96vw}
+#lb img,#lb video{max-width:94vw;max-height:72vh;object-fit:contain;background:#000;
+border-radius:4px;display:none}
+#lb video{width:min(94vw,1280px);aspect-ratio:16/9;height:auto;max-height:72vh}
+.vidbox{position:relative;display:flex;align-items:center;justify-content:center}
+.bigplay{position:absolute;display:none;background:rgba(31,78,121,.92);color:#fff;
+border:1px solid #6d9bc9;border-radius:6px;padding:12px 26px;font:16px "Microsoft YaHei",sans-serif;
+cursor:pointer}
+.bigplay:hover{background:#2f6ea8}
+#lb .cap{color:#e8eef4;margin-top:12px;font-size:13.5px;line-height:1.7;text-align:center;max-width:980px}
+#lb .cap b{color:#ffe14d}
+#lb .cap .dim{color:#9fb0c0;font-size:12.5px}
+#lb .bar{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+#lb button{background:#2b3a4a;color:#fff;border:1px solid #4a6078;border-radius:4px;
+padding:7px 15px;font:13px "Microsoft YaHei",sans-serif;cursor:pointer}
+#lb button:hover{background:var(--brand)}
+#lb button:disabled{opacity:.4;cursor:not-allowed}
+#lb .hint{color:#8fa0b0;font-size:12px;margin-top:10px}
+#lb .err{color:#ffd27a;font-size:13px;margin-top:10px;display:none}
+.vidwrap{background:#000;border-radius:6px;overflow:hidden;margin:10px 0}
+.vidwrap video{width:100%;max-height:520px;display:block;background:#000}
+.vidnote{color:var(--sub);font-size:12.5px;margin-top:6px}
+.thumbs{display:flex;flex-wrap:wrap;gap:5px}
+.thumb{position:relative;display:block;width:68px;text-decoration:none}
+.thumb img{width:68px;height:40px;object-fit:cover;border:1px solid var(--line);border-radius:3px;display:block}
+.thumb span{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.72);color:#ffe14d;
+font-size:10px;padding:0 3px;border-radius:0 0 0 3px}
+.tc{font-size:11px;color:var(--sub);margin-top:4px;font-family:Consolas,monospace}
+.noshot{background:#f0f2f5;color:var(--na);border:1px dashed var(--line);border-radius:3px;
+padding:10px 6px;text-align:center;font-size:11.5px}
+.ev{display:inline-block;min-width:20px;text-align:center;border-radius:3px;padding:1px 5px;
+font-size:11px;font-weight:700;color:#fff}
+.evA{background:var(--A)} .evB{background:var(--B)} .evC{background:var(--C)}
+.evcell{text-align:center} .evl{font-size:10px;color:var(--sub);margin:1px 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;align-items:center}
+footer{color:var(--sub);font-size:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:30px}
+@media print{header{background:#1f4e79} .nav,.thumb span{display:none} .op{break-inside:avoid}}
+</style></head><body>
+<header>
+<h1>航空发动机总装（Rolls-Royce Trent XWB）SOP 拆解与工艺规程要素提取</h1>
+<div class="sub">试点专业：部装 / 总装（高端复杂装配）　|　素材：B站 BV1qC4y1b73h（590.3 s，1920x1080）</div>
+</header>
+<div class="banner howto"><b>离线单文件，可分享：</b>图片与视频已全部内嵌，不依赖网络与外部文件。电脑下载后用 Chrome / Edge 双击打开即可；手机需先下载，再通过「文件管理 → 用其他应用打开」选择系统浏览器（微信内不能直接点开）。视频无音轨属正常现象（原素材只有背景音乐）。</div>
+<div class="banner"><b>文件定位：</b>本文件是「工艺要素抽取方法的验证样本」，不是可执行的工艺规程。所有 qc / safety 字段只记录画面观察到的动作，不构成工艺要求；全部定量参数与判定标准均缺失。</div>
+<main>
+
+<h2>一、概览</h2>
+<div class="stats">
+<div class="stat"><b>10</b><span>工序</span></div>
+<div class="stat"><b>73</b><span>工步（全部有素材支撑）</span></div>
+<div class="stat"><b>79</b><span>镜头（100% 覆盖）</span></div>
+<div class="stat"><b>32</b><span>可采信参数</span></div>
+<div class="stat"><b>0</b><span>力矩 / 公差 / 判据</span></div>
+</div>
+<div class="card">
+<ul>
+<li>该素材可支撑工序级的候选作业序列识别与工装/标识类参数提取，不能支撑定量工艺参数与检验判据。OP30 合拢与紧固顺序、OP40 与 OP70 转子安装重合这两处存在与装配工艺逻辑的冲突，已标注未改序。</li>
+<li>全篇 0 条力矩值、公差、配合间隙、检验判据；材料、量具、检验点、记录表单全部缺失。WLL 155 Kg、2830 kg、1000kg MAX、MAXIMUM SPEED 5 Km/h 等属工装/设备能力，不是工艺参数。</li>
+<li>参数表只收录多次识读一致的文字；另有 19 处画面文字因识读不一致未列入。工步表内全部工步均有素材支撑，素材未覆盖的环节只列在第四节。</li>
+</ul>
+<div class="legend">证据等级（表中最右列）：动作 <span class="ev evA">A</span> 字幕或铭牌文字直接说明　<span class="ev evB">B</span> 画面动作明确可见　<span class="ev evC">C</span> 画面可见但含推断<br>
+参数 <span class="ev evA">A</span> 铭牌/字幕文字经核对一致　<span class="ev evB">B</span> 画面可见的标识文字　<span class="ev evC">C</span> 不可靠　｜　「素材不可提供」= 画面未给出该项内容</div>
+</div>
+
+<h2>二、工序与工步</h2>
+<div class="card" style="padding:10px 16px">
+<b>操作：</b>单击缩略图放大查看截图（灯箱内 ← → 切换镜头、Esc 关闭）；点击「▶ 播放片段」播放该工步对应时间段；灯箱内可切换「查看截图 / 播放该镜头片段」。
+<button class="playbtn" style="margin-left:10px;font-size:12px;padding:5px 12px" data-start="0" data-end="590.25" data-label="完整素材">▶ 播放完整素材（09:50.25）</button>
+</div>
+<div class="nav"><a href="#OP00">OP00 素材说明与物流接收（非工艺内容）</a><a href="#OP10">OP10 风扇机匣模块外部附件安装</a><a href="#OP20">OP20 燃烧室模块部装</a><a href="#OP30">OP30 燃烧室模块与压气机模块连接</a><a href="#OP40">OP40 转子组件安装与装配物料准备</a><a href="#OP50">OP50 涡轮模块与燃烧室模块连接</a><a href="#OP60">OP60 风扇模块与核心机连接</a><a href="#OP70">OP70 风扇转子组件安装</a><a href="#OP80">OP80 总装收尾与试车台就位</a><a href="#OP90">OP90 试车后下架、防护包装与发运</a></div>
+<section class="op" id="OP00">
+<h3><span class="opno">OP00</span>素材说明与物流接收（非工艺内容）</h3>
+<div class="opmeta">
+<span>镜头范围：S01–S03</span>
+<span>时间码：00:00.00–00:26.50</span>
+<span>字幕依据：S01 有片头字幕「航空发动机组装全过程」；S02、S03 无字幕</span>
+<span>工序级证据：<span class="ev evB">B</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>S01 为片头字幕卡、S02 为车间静态环境，均无操作动作，属素材伪影；仅 S03 含可用的物流标识信息。本工序不占工艺编号，建议作为附录。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>无操作人员</div>
+<div><span class="lbl">工装 / 设备清单</span>大型绿色包装箱/转运容器</div>
+<div><span class="lbl">FOD 防护物</span>—</div>
+<div><span class="lbl">状态序列</span>—</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>包装箱内装部件名称与重量</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">00-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="1"><img loading="lazy" data-shot="shot001.jpg" alt="S01"><span>S01</span></a></div><div class="tc">00:00.00–00:05.87</div><button class="playbtn" data-start="0.00" data-end="5.87" data-label="00-1 片头标识（素材说明）">▶ 播放片段 00:00.00–00:05.87</button></td>
+<td><b>片头标识（素材说明）</b><details class="nt"><summary>备注</summary><div>非工艺内容；ev_action 记为 C（无操作动作），params 由片头字幕直接确证</div></details></td>
+<td>片头字幕卡，无操作</td>
+<td>—</td>
+<td>ROLLS ROYCE / TRENT XWB / 航空发动机组装全过程</td>
+<td>无检验动作</td>
+<td>无</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evC">C</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">00-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="2"><img loading="lazy" data-shot="shot002.jpg" alt="S02"><span>S02</span></a></div><div class="tc">00:05.87–00:14.50</div><button class="playbtn" data-start="5.87" data-end="14.50" data-label="00-2 总装车间工装与物流器具配置（静态展示）">▶ 播放片段 00:05.87–00:14.50</button></td>
+<td><b>总装车间工装与物流器具配置（静态展示）</b><details class="nt"><summary>备注</summary><div>非工艺内容</div></details></td>
+<td>车间静态环境展示，无操作</td>
+<td>发动机专用运输托架、工装支架（型号未识读）</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>无</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>工装台账与校验有效期</li></ul></td>
+<td class="evcell"><span class="ev evC">C</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">00-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="3"><img loading="lazy" data-shot="shot003.jpg" alt="S03"><span>S03</span></a></div><div class="tc">00:14.90–00:26.50</div><button class="playbtn" data-start="14.90" data-end="26.50" data-label="00-3 包装箱叉车作业标识核对">▶ 播放片段 00:14.90–00:26.50</button></td>
+<td><b>包装箱叉车作业标识核对</b><details class="nt"><summary>备注</summary><div>safety 字段为画面标识转述，非本工序提出的要求</div></details></td>
+<td>静态特写包装箱侧面标识，无操作</td>
+<td>大型绿色包装箱/转运容器</td>
+<td>WHEN COMPACT LOAD FROM THIS SIDE；FORK GUIDE ACCESS FOR USE IN COMPACT POSITION ONLY</td>
+<td>无检验动作</td>
+<td>画面标识提示：叉车货叉导向槽仅限在紧凑位置使用；装载方向须按标识侧</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>包装箱编号</li><li>内装部件名称与重量</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP10">
+<h3><span class="opno">OP10</span>风扇机匣模块外部附件安装</h3>
+<div class="opmeta">
+<span>镜头范围：S04–S14</span>
+<span>时间码：00:26.50–01:12.37</span>
+<span>字幕依据：S04–S14 字幕均为「安装风扇模块外部部件」</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>内容横跨机械安装、电气连接、管路连接三类作业，实际可能对应多道工序；素材不足以细分。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>2 人协同为主</div>
+<div><span class="lbl">工装 / 设备清单</span>黄色专用吊具（WLL 155 Kg）；黄色方形立柱框架工位；带轮工作台；橙色 A 字架</div>
+<div><span class="lbl">FOD 防护物</span>红色锥形保护罩（对接全程未拆除）；红色圆形保护盖；黄色小塞</div>
+<div><span class="lbl">状态序列</span>吊具挂装 → 部件倾斜悬吊 → 姿态调整 → 向机匣对接</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>被吊件重量（无法与 WLL 155 Kg 比对）；黄色吊具厂商标识</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">10-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="4"><img loading="lazy" data-shot="shot004.jpg" alt="S04"><span>S04</span></a><a class="thumb" href="#" data-shot="5"><img loading="lazy" data-shot="shot005.jpg" alt="S05"><span>S05</span></a></div><div class="tc">00:26.50–00:34.87</div><button class="playbtn" data-start="26.50" data-end="31.57" data-label="10-1 吊具与风扇模块外部部件连接">▶ 播放片段 00:26.50–00:31.57</button></td>
+<td><b>吊具与风扇模块外部部件连接</b><details class="nt"><summary>备注</summary><div>时间区间已扩展至 00:34.87，纳入缝隙 31.57–34.87s 的同作业画面</div></details></td>
+<td>两名工人协同将黄色吊具安装并调整到风扇模块外部部件上；部件呈倾斜悬吊姿态，1 人双手在部件上操作</td>
+<td>黄色专用吊具（带 WLL 标识）、带轮工作台、橙色 A 字架</td>
+<td>WLL 155 Kg（吊具额定起重量）</td>
+<td>画面显示双人协同作业；是否执行监护确认未确证</td>
+<td>画面显示佩戴护目镜、防割手套</td>
+<td class="small"><span class="lbl">工位</span>黄色方形立柱框架工位，背景蓝色货架<br><span class="lbl">FOD 防护</span>部件上红色锥形保护罩在对接全程未拆除（跨 GAP2、GAP4 连续可见）<br><span class="lbl">状态序列</span>吊具挂装 → 部件倾斜悬吊 → 姿态调整</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>被吊件重量（无法与 WLL 比对）</li><li>吊具编号与校验有效期</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="6"><img loading="lazy" data-shot="shot006.jpg" alt="S06"><span>S06</span></a></div><div class="tc">00:34.87–00:35.90</div><button class="playbtn" data-start="34.87" data-end="35.90" data-label="10-2 部件吊起与空中转运">▶ 播放片段 00:34.87–00:35.90</button></td>
+<td><b>部件吊起与空中转运</b></td>
+<td>天车吊起部件，工人单手扶吊具引导移动定位</td>
+<td>天车吊钩、黄色吊具</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜、防割手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊运路径与避让要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="7"><img loading="lazy" data-shot="shot007.jpg" alt="S07"><span>S07</span></a></div><div class="tc">00:36.80–00:40.93</div><button class="playbtn" data-start="36.80" data-end="40.93" data-label="10-3 附件箱体安装紧固">▶ 播放片段 00:36.80–00:40.93</button></td>
+<td><b>附件箱体安装紧固</b><details class="nt"><summary>备注</summary><div>箱体是否即附件机匣（AGB）未确证</div></details></td>
+<td>工人双手紧固灰色箱体与工装连接处的紧固件</td>
+<td>黄色支撑/定位工装、手动工具（类型未识读）</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴防割手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>紧固件规格与数量</li><li>力矩值与紧固顺序</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="8"><img loading="lazy" data-shot="shot008.jpg" alt="S08"><span>S08</span></a><a class="thumb" href="#" data-shot="9"><img loading="lazy" data-shot="shot009.jpg" alt="S09"><span>S09</span></a></div><div class="tc">00:40.93–00:43.90</div><button class="playbtn" data-start="40.93" data-end="43.90" data-label="10-4 外部部件与机匣对接">▶ 播放片段 00:40.93–00:43.90</button></td>
+<td><b>外部部件与机匣对接</b><details class="nt"><summary>备注</summary><div>时间区间 00:40.93–00:43.90 已覆盖缝隙 42.2–43.0s，缝隙内容已并入 action</div></details></td>
+<td>工人扶吊具协助部件向机匣对接；另一人在旁待命观察；缝隙帧显示复杂金属组件对接到左侧大型银色环形结构</td>
+<td>大型黄色装配支架、蓝色手推车</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜、防割手套</td>
+<td class="small"><span class="lbl">FOD 防护</span>红色锥形保护罩随部件移向机匣，对接前未拆除</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对接定位基准与间隙要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="10"><img loading="lazy" data-shot="shot010.jpg" alt="S10"><span>S10</span></a><a class="thumb" href="#" data-shot="11"><img loading="lazy" data-shot="shot011.jpg" alt="S11"><span>S11</span></a></div><div class="tc">00:43.90–00:49.00</div><button class="playbtn" data-start="43.90" data-end="49.00" data-label="10-5 外部机构装配与位置调整">▶ 播放片段 00:43.90–00:49.00</button></td>
+<td><b>外部机构装配与位置调整</b><details class="nt"><summary>备注</summary><div>首轮识读提到的「黄色标记带」在复核帧中未确认，见 OBS-6</div></details></td>
+<td>S10 为金属结构特写（无人物）；S11 工人双手接触圆柱形金属件并做调整</td>
+<td>金属连杆/支架类零件（具体构型未确证）</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴防割手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>调整量与判定基准</li></ul></td>
+<td class="evcell"><span class="ev evC">C</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-6</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="12"><img loading="lazy" data-shot="shot012.jpg" alt="S12"><span>S12</span></a></div><div class="tc">00:49.00–00:53.83</div><button class="playbtn" data-start="49.00" data-end="53.83" data-label="10-6 红黑相间部件内部紧固作业">▶ 播放片段 00:49.00–00:53.83</button></td>
+<td><b>红黑相间部件内部紧固作业</b><details class="nt"><summary>备注</summary><div>首轮识读为「电连接器插接」，复核帧不支持该结论，已改写</div></details></td>
+<td>工人持黑色杆状工具对红黑相间部件内部进行操作</td>
+<td>黑色杆状工具（疑为气动起子延长杆或专用工具，类型未确证）</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴防割手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>工具类型与规格</li><li>力矩值</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-7</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="13"><img loading="lazy" data-shot="shot013.jpg" alt="S13"><span>S13</span></a></div><div class="tc">00:53.83–00:59.70</div><button class="playbtn" data-start="53.83" data-end="59.70" data-label="10-7 外部硬管安装紧固">▶ 播放片段 00:53.83–00:59.70</button></td>
+<td><b>外部硬管安装紧固</b></td>
+<td>工人在大型部件上方对细长金属硬管进行手部装配操作</td>
+<td>手动装配工具（类型未识读）</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套（颜色两次识读不一致，未确证）</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>管路编号与介质</li><li>接头力矩</li><li>密封性检验</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">10-8</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="14"><img loading="lazy" data-shot="shot014.jpg" alt="S14"><span>S14</span></a></div><div class="tc">00:59.70–01:12.37</div><button class="playbtn" data-start="59.70" data-end="72.37" data-label="10-8 外部系统集成状态记录（静态）">▶ 播放片段 00:59.70–01:12.37</button></td>
+<td><b>外部系统集成状态记录（静态）</b><details class="nt"><summary>备注</summary><div>首轮识读另读到「NOT TO BE REMOVED」，仅 1 次识读，未采信</div></details></td>
+<td>静态展示已密集布置管路、线缆、阀门的环形壳体，无人员操作</td>
+<td>弧形支撑工装</td>
+<td>09/16</td>
+<td>静态画面，仅可作为状态记录，不构成检验动作</td>
+<td>画面显示多处接口带红色保护盖</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>保护盖数量与分布</li><li>管路/线束干涉检查方法与判据</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP20">
+<h3><span class="opno">OP20</span>燃烧室模块部装</h3>
+<div class="opmeta">
+<span>镜头范围：S15–S17</span>
+<span>时间码：01:12.37–01:51.07</span>
+<span>字幕依据：S15、S16 字幕为「组装燃烧室模块」；S17 无字幕</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>独立工位部装，逻辑成立；但仅 3 个工步，燃烧室内部件装配与法兰连接工艺均未覆盖。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>2 人，对向站立/俯身/蹲姿协同（4 帧一致）</div>
+<div><span class="lbl">工装 / 设备清单</span>黄色圆形转盘底座（LIFT TOOL ONLY；LIFT POINT 9.5t）</div>
+<div><span class="lbl">FOD 防护物</span>中心孔蓝色保护件（贯穿 S15–S16 全程）；法兰面蓝色保护膜</div>
+<div><span class="lbl">状态序列</span>环形部件悬空 → 下降 → 接触 → 触摸检查接缝 → 双人对称扶两侧微调</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>20-3 手持设备与 20-2 的时间关系；记录表单号</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">20-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="15"><img loading="lazy" data-shot="shot015.jpg" alt="S15"><span>S15</span></a></div><div class="tc">01:12.37–01:27.03</div><button class="playbtn" data-start="72.37" data-end="87.03" data-label="20-1 燃烧室模块在独立工位就位">▶ 播放片段 01:12.37–01:27.03</button></td>
+<td><b>燃烧室模块在独立工位就位</b><details class="nt"><summary>备注</summary><div>「LIFT TOOL ONLY」为工装原文标识；「不得叉车直接叉取」属解读，未写入 safety</div></details></td>
+<td>两名工人将银色环形部件下放至黄色底座并扶正固定</td>
+<td>黄色带脚轮专用旋转工作台</td>
+<td>工装标识 LIFT TOOL ONLY</td>
+<td>画面显示两人对向站立协同作业；紧固顺序、遍数与力矩未获取</td>
+<td>画面显示佩戴护目镜、手套；工装标识提示仅限吊具作业</td>
+<td class="small"><span class="lbl">人员</span>2 人，对向站立/俯身/蹲姿协同（4 帧一致）<br><span class="lbl">工位</span>黄色圆形转盘底座工位，背景蓝色货架、红色梯子<br><span class="lbl">FOD 防护</span>中心孔蓝色保护件贯穿全程</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>法兰紧固顺序与力矩</li><li>定位基准</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">20-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="16"><img loading="lazy" data-shot="shot016.jpg" alt="S16"><span>S16</span></a></div><div class="tc">01:27.03–01:47.47</div><button class="playbtn" data-start="87.03" data-end="107.47" data-label="20-2 银色环形部件吊装叠放至燃烧室模块">▶ 播放片段 01:27.03–01:47.47</button></td>
+<td><b>银色环形部件吊装叠放至燃烧室模块</b><details class="nt"><summary>备注</summary><div>原 20-2 拆分为本工步与 20-3；本工步由 6 帧连贯状态序列支撑 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>带蓝色保护盖的银色环形部件自上方下降，落在黄色圆形转盘底座上与下方模块组合；随后 2 人分立两侧扶部件微调</td>
+<td>黄色圆形转盘底座（可旋转）</td>
+<td>工装标识 LIFT TOOL ONLY；LIFT POINT 9.5t（黄色工装台边缘）</td>
+<td>画面显示 1 人前倾触摸检查接缝；检查项目与判据未获取</td>
+<td>画面显示佩戴护目镜、手套；工装标识提示仅限吊具作业</td>
+<td class="small"><span class="lbl">人员</span>2 人，分立两侧扶部件微调<br><span class="lbl">工位</span>黄色圆形转盘底座工位，背景蓝色货架、红色梯子<br><span class="lbl">FOD 防护</span>中心孔蓝色保护件贯穿 S15–S16 全程（10 帧一致）；各层法兰面贴蓝色保护膜<br><span class="lbl">状态序列</span>悬空待对接 → 下降中 → 即将接触 → 已对接并触摸检查接缝 → 双人对称扶两侧微调</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供（是否进行数据记录未确证）<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>记录表单号</li><li>检验项目与判据</li></ul></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">20-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="16"><img loading="lazy" data-shot="shot017.jpg" alt="S16"><span>S16</span></a></div><div class="tc">01:27.03–01:47.47</div><button class="playbtn" data-start="87.03" data-end="107.47" data-label="20-3 手持小型设备现场作业">▶ 播放片段 01:27.03–01:47.47</button></td>
+<td><b>手持小型设备现场作业</b><details class="nt"><summary>备注</summary><div>仅中点核验帧（约 97.3s）确证；6 帧密集抽样中未见该设备，二者时间关系未确证 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>1 人手持黑色小型设备（形态接近对讲机或扫描枪）在模块旁作业</td>
+<td>黄色圆形转盘底座、手持小型设备（类型未确证）</td>
+<td>工装标识 LIFT TOOL ONLY</td>
+<td>画面显示有人持小型设备在模块旁操作；记录内容、表单号与追溯范围未确证</td>
+<td>画面显示佩戴护目镜</td>
+<td class="small"><span class="lbl">人员</span>1 人</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供（是否进行数据记录未确证）<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>记录表单号</li><li>检验项目与判据</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">20-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="17"><img loading="lazy" data-shot="shot018.jpg" alt="S17"><span>S17</span></a></div><div class="tc">01:47.47–01:51.07</div><button class="playbtn" data-start="107.47" data-end="111.07" data-label="20-4 核心机组合完成状态记录（静态）">▶ 播放片段 01:47.47–01:51.07</button></td>
+<td><b>核心机组合完成状态记录（静态）</b><details class="nt"><summary>备注</summary><div>原编号 20-3，因 20-2 拆分而顺延；首轮识读的「CE 标识」在复核帧中未确认，已删除</div></details></td>
+<td>静态展示竖立的银色核心机组件，无人员操作</td>
+<td>黄色底座工装、黄色吊装横梁</td>
+<td>—</td>
+<td>静态画面，仅可作为状态记录，不构成检验动作</td>
+<td>无</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>工位环境要素（画面可见圆形地坑，用途未确证）</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP30">
+<h3><span class="opno">OP30</span>燃烧室模块与压气机模块连接</h3>
+<div class="opmeta">
+<span>镜头范围：S18–S25</span>
+<span>时间码：01:51.07–02:27.67</span>
+<span>字幕依据：S18–S25 字幕均为「将燃烧室模块和压气机模块连接」</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>模块转运与对接工序。</div><div class="warn"><b>顺序/归属提示：</b>视频中 S20（吊装引导对接，117.0–120.3s）先于 S21–S24（管路紧固、接头对接、线束整理），而 S25（135.0–147.7s）才出现两人在两侧对接模块的画面。按装配工艺逻辑，合拢应先于外部管路紧固与线束整理。剪辑顺序与工艺逻辑冲突，实际工艺路线需工艺文件确认，本文件不擅自改序。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>2 人；30-7 为两人坐姿作业（6 帧一致）</div>
+<div><span class="lbl">工装 / 设备清单</span>木质包装箱（总重 2030 KGS）；专用运输托架；行车吊具；手动扳手</div>
+<div><span class="lbl">FOD 防护物</span>黄色保护帽；叶片区域蓝色保护带</div>
+<div><span class="lbl">状态序列</span>包装箱移除 → 吊装垂直对接 → 部件落位 → 管路紧固 → 线束整理</div>
+<div><span class="lbl">自动化 / 机械化</span>工位旁显示器（屏幕内容不可读）</div>
+<div><span class="lbl">待确认问题</span>合拢与紧固的工艺顺序（剪辑顺序与工艺逻辑冲突）；力矩值；30-3 与 30-7 是否为同一合拢动作</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">30-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="18"><img loading="lazy" data-shot="shot019.jpg" alt="S18"><span>S18</span></a></div><div class="tc">01:51.07–01:55.37</div><button class="playbtn" data-start="111.07" data-end="115.37" data-label="30-1 压气机模块包装箱移除与重量信息核对">▶ 播放片段 01:51.07–01:55.37</button></td>
+<td><b>压气机模块包装箱移除与重量信息核对</b><details class="nt"><summary>备注</summary><div>970 + 1060 = 2030，三项自洽</div></details></td>
+<td>两人合力推拉大型木箱，将其从压气机模块上方移开</td>
+<td>木质包装箱、专用运输托架、黄色拼接防滑地垫</td>
+<td>COMPONENT WEIGHT = 970 KGS；CONTAINER WEIGHT = 1060 KGS；TOTAL WEIGHT = 2030 KGS；31T148；S/N-025；IP COMPRESSOR MODULE TRENT XWB</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>起吊方案与吊具选型依据</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">30-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="19"><img loading="lazy" data-shot="shot020.jpg" alt="S19"><span>S19</span></a></div><div class="tc">01:55.37–01:56.97</div><button class="playbtn" data-start="115.37" data-end="116.97" data-label="30-2 机匣外部线缆与保护帽状态记录（静态）">▶ 播放片段 01:55.37–01:56.97</button></td>
+<td><b>机匣外部线缆与保护帽状态记录（静态）</b><details class="nt"><summary>备注</summary><div>首轮识读的「传感器探头」在复核帧中未确认，已收窄</div></details></td>
+<td>静态展示带焊缝的银色钣金件上一根带黄色保护帽的线缆，无人员操作</td>
+<td>黄色保护帽</td>
+<td>—</td>
+<td>静态画面，仅可作为状态记录，不构成检验动作</td>
+<td>画面显示接口带保护帽</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>线缆编号与连接关系</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">30-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="20"><img loading="lazy" data-shot="shot021.jpg" alt="S20"><span>S20</span></a></div><div class="tc">01:56.97–02:00.33</div><button class="playbtn" data-start="116.97" data-end="120.33" data-label="30-3 压气机模块吊装与垂直对接引导">▶ 播放片段 01:56.97–02:00.33</button></td>
+<td><b>压气机模块吊装与垂直对接引导</b><details class="nt"><summary>备注</summary><div>logic_order=2（工艺逻辑上应先于 30-4/30-5/30-6）</div></details></td>
+<td>两名技术人员引导上方悬吊的银色锥形部件向下对接</td>
+<td>行车/起重机吊具、专用支撑底座</td>
+<td>底座标识 S/N-025、31T148</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜、手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对接定位基准与间隙要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">30-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="21"><img loading="lazy" data-shot="shot022.jpg" alt="S21"><span>S21</span></a></div><div class="tc">02:00.33–02:06.47</div><button class="playbtn" data-start="120.33" data-end="123.80" data-label="30-4 外部管路接头紧固">▶ 播放片段 02:00.33–02:03.80</button></td>
+<td><b>外部管路接头紧固</b><details class="nt"><summary>备注</summary><div>时间区间已扩展至 02:06.47，纳入缝隙 123.80–126.47s 的同作业画面；工具型式多次识读不一致，未确证</div></details></td>
+<td>工人双手握持长柄扳手拧紧管路接头螺母；缝隙帧显示白手套用工具拧紧六角螺母接头的极近特写</td>
+<td>银色手动扳手（型式未确证，无刻度读数）</td>
+<td>手套标识 MAPA（品牌可读，型号数字位不可读）</td>
+<td>画面显示使用手动扳手紧固并有目视复核动作；力矩值、紧固顺序、复检方式均未获取</td>
+<td>画面显示佩戴防割手套；左右手佩戴情况两次识读不一致，见 OBS-1</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>扭矩扳手校准状态与量程：素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>力矩值</li><li>紧固顺序</li><li>复检方式</li><li>工具校准状态</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">30-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="22"><img loading="lazy" data-shot="shot023.jpg" alt="S22"><span>S22</span></a><a class="thumb" href="#" data-shot="23"><img loading="lazy" data-shot="shot024.jpg" alt="S23"><span>S23</span></a></div><div class="tc">02:06.47–02:11.00</div><button class="playbtn" data-start="126.47" data-end="131.00" data-label="30-5 金属管路螺纹接头对接">▶ 播放片段 02:06.47–02:11.00</button></td>
+<td><b>金属管路螺纹接头对接</b><details class="nt"><summary>备注</summary><div>首轮识读为「快拆接头锁紧」，复核帧不支持「快拆」，已改写；logic_order=5</div></details></td>
+<td>两根金属管通过螺纹接头对接；工人双手扶住并调整管路位置</td>
+<td>带六角螺母接头的金属管路</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>接头形式与密封方式</li><li>力矩值</li><li>密封性检验</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">30-6</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="24"><img loading="lazy" data-shot="shot025.jpg" alt="S24"><span>S24</span></a></div><div class="tc">02:11.00–02:15.00</div><button class="playbtn" data-start="131.00" data-end="135.00" data-label="30-6 合拢后外部线束整理">▶ 播放片段 02:11.00–02:15.00</button></td>
+<td><b>合拢后外部线束整理</b><details class="nt"><summary>备注</summary><div>红色标签用途未确证，见 OBS-6；logic_order=6</div></details></td>
+<td>技术人员在核心机旁触碰/调整悬挂的带红色标签线缆</td>
+<td>—</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套；护目镜佩戴情况未确证</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>线束固定方式与间距要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">30-7</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="25"><img loading="lazy" data-shot="shot026.jpg" alt="S25"><span>S25</span></a></div><div class="tc">02:15.00–02:27.67</div><button class="playbtn" data-start="135.00" data-end="147.67" data-label="30-7 燃烧室模块与压气机模块合拢">▶ 播放片段 02:15.00–02:27.67</button></td>
+<td><b>燃烧室模块与压气机模块合拢</b><details class="nt"><summary>备注</summary><div>【裁决】首轮识读为「一人扶上方悬吊模块引导对接、另一人在旁观察」，6 帧密集抽样不支持：全程无吊具与悬吊模块，部件已落位，两名工人均坐姿作业。logic_order=3（工艺逻辑上应先于 30-4/30-5/30-6，与 30-3 是否为同一合拢动作未确证）</div></details></td>
+<td>部件已落位在银色漏斗状底座上；两名工人均坐姿在部件中下部作业（无悬吊模块）</td>
+<td>发动机装配台架、显示器、工作台</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜、手套</td>
+<td class="small"><span class="lbl">人员</span>2 人，均为坐姿（矮凳/地面），分别位于部件两侧<br><span class="lbl">工位</span>工位旁设显示器（背景亮屏，屏幕内容不可读）<br><span class="lbl">姿态/通道</span>坐姿作业<br><span class="lbl">FOD 防护</span>叶片区域蓝色保护带<br><span class="lbl">状态序列</span>部件已落位 → 两人坐姿在部件中下部作业（6 帧状态无变化）</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>合拢定位基准</li><li>结合面间隙要求与量具</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP40">
+<h3><span class="opno">OP40</span>转子组件安装与装配物料准备</h3>
+<div class="opmeta">
+<span>镜头范围：S26–S33</span>
+<span>时间码：02:27.67–03:38.17</span>
+<span>字幕依据：S26–S33 全部无字幕，工序归属由画面内容归纳</span>
+<span>工序级证据：<span class="ev evB">B</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>证据最弱的一段。本工序混合了核心装配（转子安装）与后勤供给（物料准备），层级不当；素材不足以拆分。</div><div class="warn"><b>顺序/归属提示：</b>40-2/40-3 描述的转子组件沿导向轴套入，与 OP70 的 70-4/70-5 风扇转子吊装装入高度重合，疑为同一装配事件被剪辑拆到两处；且「转子先于涡轮模块合拢（OP50）装入」在物理上不成立。本段应整体标记为待确证片段，不得直接进入工艺路线。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>1–2 人，角色为观察/监护；40-5/40-5b 为 1 人取料</div>
+<div><span class="lbl">工装 / 设备清单</span>黄色吊具；绿色圆柱形吊具/导向轴；红色安全护栏；蓝色多层工具车；带弧形凹槽的白色物料架</div>
+<div><span class="lbl">FOD 防护物</span>管件两端红色保护套</div>
+<div><span class="lbl">状态序列</span>竖直下降 → 向右倾斜 → 水平横置 → 向左回摆 → 恢复竖直 → 落地 → 吊具脱钩</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>与 OP70 的 70-4/70-5 是否为同一事件；对中精度要求与检测设备</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">40-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="26"><img loading="lazy" data-shot="shot027.jpg" alt="S26"><span>S26</span></a></div><div class="tc">02:28.90–02:44.30</div><button class="playbtn" data-start="147.67" data-end="185.93" data-label="40-1 核心机段吊运下降">▶ 播放片段 02:27.67–03:05.93</button></td>
+<td><b>核心机段吊运下降</b><details class="nt"><summary>备注</summary><div>【裁决】15 帧密集抽样确证全程为同一物体（外形与蓝色标记一致），非两次独立吊运</div></details></td>
+<td>黄色吊具悬吊银色大型圆柱形部件（带蓝色圆形标记）竖直下降；地面人员为观察/监护角色</td>
+<td>黄色吊具、厂房顶部起重设备</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面中人员防护装备未确证</td>
+<td class="small"><span class="lbl">人员</span>1–2 人，角色为观察/监护，非操作<br><span class="lbl">工位</span>白色地坪、黄色通道线、红色安全护栏、蓝色工作台与楼梯平台<br><span class="lbl">状态序列</span>竖直悬空 → 缓慢下降（148.9–164.3s，7 帧姿态未变）</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊具额定载荷</li><li>被吊件重量</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-1b</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="26"><img loading="lazy" data-shot="shot028.jpg" alt="S26"><span>S26</span></a></div><div class="tc">02:46.80–02:54.50</div><button class="playbtn" data-start="147.67" data-end="185.93" data-label="40-1b 核心机段空中调姿">▶ 播放片段 02:27.67–03:05.93</button></td>
+<td><b>核心机段空中调姿</b><details class="nt"><summary>备注</summary><div>【裁决】调姿序列由 4 帧连续确证（166.8s 倾斜 → 169.4s 水平横置 → 171.9s 回摆 → 174.5s 恢复竖直）；与 OP70 的 70-4/70-5 是否为同一事件仍需工艺文件确证</div></details></td>
+<td>同一部件在空中改变姿态：由竖直转为向右倾斜 → 水平横置 → 向左回摆 → 恢复竖直</td>
+<td>黄色吊具、厂房顶部起重设备</td>
+<td>—</td>
+<td>无检验动作；调姿精度要求与判据未获取</td>
+<td>画面显示地面人员站立观察</td>
+<td class="small"><span class="lbl">人员</span>1 人，站立观察<br><span class="lbl">状态序列</span>竖直 → 向右倾斜 → 水平横置 → 向左回摆 → 恢复竖直</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-1c</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="26"><img loading="lazy" data-shot="shot029.jpg" alt="S26"><span>S26</span></a></div><div class="tc">02:57.00–03:04.70</div><button class="playbtn" data-start="147.67" data-end="185.93" data-label="40-1c 核心机段下放落位与吊具脱钩">▶ 播放片段 02:27.67–03:05.93</button></td>
+<td><b>核心机段下放落位与吊具脱钩</b><details class="nt"><summary>备注</summary><div>落地与脱钩由 182.1s、184.7s 两帧确证；此前一轮复核对「是否已落位」读数不一致，本次密集帧支持已落位</div></details></td>
+<td>部件恢复竖直后继续下降，落在橙色底座上；随后吊具脱钩移开</td>
+<td>黄色吊具、橙色底座</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>无</td>
+<td class="small"><span class="lbl">状态序列</span>恢复竖直 → 继续下降 → 落地（182.1s）→ 吊具脱钩移开（184.7s）</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="27"><img loading="lazy" data-shot="shot030.jpg" alt="S27"><span>S27</span></a><a class="thumb" href="#" data-shot="28"><img loading="lazy" data-shot="shot031.jpg" alt="S28"><span>S28</span></a></div><div class="tc">03:05.93–03:13.87</div><button class="playbtn" data-start="185.93" data-end="193.87" data-label="40-2 转子组件沿中心导向轴套入">▶ 播放片段 03:05.93–03:13.87</button></td>
+<td><b>转子组件沿中心导向轴套入</b><details class="nt"><summary>备注</summary><div>与 OP70 的 70-4/70-5 疑为同一装配事件，待确证，不得直接进入工艺路线；首轮识读的「人员持电子检测设备监测」在复核帧中未确认，已改写</div></details></td>
+<td>绿色圆柱形吊具垂直向下，连接上方悬挂的发动机部件；S28 为无人员静态下降过程</td>
+<td>绿色圆柱形吊具/导向轴、红色安全护栏、蓝色多层工具车</td>
+<td>—</td>
+<td>无检验动作；对中精度要求与检测方式未获取</td>
+<td>画面显示红色安全护栏隔离作业区</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供（旁有蓝色工具推车，仪器屏幕内容不可读）<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对中精度要求</li><li>检测设备型号与检测项目</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="29"><img loading="lazy" data-shot="shot032.jpg" alt="S29"><span>S29</span></a></div><div class="tc">03:13.87–03:27.97</div><button class="playbtn" data-start="193.87" data-end="207.97" data-label="40-3 转子组件落位与微调">▶ 播放片段 03:13.87–03:27.97</button></td>
+<td><b>转子组件落位与微调</b><details class="nt"><summary>备注</summary><div>由 4 帧密集抽样提级：动作性质为「吊装下降引导」而非「落位微调」；下方黑色支架白色字样「MRO」仅 1 次识读，已移入 unreadable_texts</div></details></td>
+<td>上方银色圆筒形部件吊装下降，工人扶部件边缘引导与下方盘类部件对接</td>
+<td>吊具、红色安全护栏、蓝色工具车</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="small"><span class="lbl">状态序列</span>部件下降中 → 工人扶边缘引导</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>落位判定基准</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="30"><img loading="lazy" data-shot="shot033.jpg" alt="S30"><span>S30</span></a><a class="thumb" href="#" data-shot="31"><img loading="lazy" data-shot="shot034.jpg" alt="S31"><span>S31</span></a></div><div class="tc">03:27.97–03:33.90</div><button class="playbtn" data-start="207.97" data-end="213.90" data-label="40-4 紧固件供给">▶ 播放片段 03:27.97–03:33.90</button></td>
+<td><b>紧固件供给</b><details class="nt"><summary>备注</summary><div>【修正】原判「无人员操作」不成立，缝隙 210.23–210.90s 显示人工整理与取用；「机械手」表述两次复核均不支持，已删除</div></details></td>
+<td>紧固件在白色衬布上整齐陈列；缝隙帧显示戴灰色手套的手在台面上整理并拿起螺栓</td>
+<td>白色衬布/背景布；S31 右侧另有金属容器边缘</td>
+<td>—</td>
+<td>无检验动作；紧固件清点方式未获取</td>
+<td>无</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>紧固件规格、材质与数量：素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>紧固件规格与批次</li><li>清点方式</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="32"><img loading="lazy" data-shot="shot035.jpg" alt="S32"><span>S32</span></a><a class="thumb" href="#" data-shot="33"><img loading="lazy" data-shot="shot036.jpg" alt="S33"><span>S33</span></a></div><div class="tc">03:34.43–03:38.17</div><button class="playbtn" data-start="214.43" data-end="218.17" data-label="40-5 管路物料取用">▶ 播放片段 03:34.43–03:38.17</button></td>
+<td><b>管路物料取用</b><details class="nt"><summary>备注</summary><div>【修正】此前「壁挂式物料架在复核帧中未确认，已收窄」的结论被缝隙帧推翻，物料架确实存在</div></details></td>
+<td>工人从带弧形凹槽的白色物料架上取下弧形金属管件</td>
+<td>带弧形凹槽的白色物料架（kitting rack）、蓝色箱体</td>
+<td>现场标识 NO STEP</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套；现场有 NO STEP 标识</td>
+<td class="small"><span class="lbl">FOD 防护</span>管件两端带红色保护套</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>管件规格与编号：素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>物料定置规则</li><li>管件编号</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">40-5b</td>
+<td class="shotcell"><div class="noshot">素材未覆盖</div><div class="tc">03:33.90–03:38.17</div></td>
+<td><b>管路物料按序取用</b><details class="nt"><summary>备注</summary><div>由 GAP7/GAP8 共 5 帧连续确证物料架状态递减过程。【时间码说明】GAP9（218.17–218.97s）位于 OP40 与 OP50 的交界，不计入本工步，故结束时间取 OP40 末镜头 S33 的结束时刻 03:38.17。</div></details></td>
+<td>工人逐根从物料架取下管路，物料架空缺递增，直至取下最后一根</td>
+<td>带弧形凹槽的白色物料架</td>
+<td>—</td>
+<td>无检验动作；物料定置规则与表单未获取</td>
+<td>画面显示佩戴手套</td>
+<td class="small"><span class="lbl">人员</span>1 人<br><span class="lbl">FOD 防护</span>管件两端带红色保护套<br><span class="lbl">状态序列</span>物料架满挂 → 逐根取下 → 空缺递增 → 仅剩最下两根 → 取下最后一根</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP50">
+<h3><span class="opno">OP50</span>涡轮模块与燃烧室模块连接</h3>
+<div class="opmeta">
+<span>镜头范围：S34–S41</span>
+<span>时间码：03:38.97–04:44.43</span>
+<span>字幕依据：S34–S38 字幕为「将涡轮模块与燃烧室模块连接」；S39–S41 无字幕</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>全篇结构最完整的一道工序：转运 → 推进 → 下压 → 对中 → 间隙检查 → FOD 防护 → 法兰紧固，可作为范式样板。</div><div class="warn"><b>顺序/归属提示：</b>S42 字幕已切换为「将风扇模块与其他模块连接」，故本工序止于 S41，S42 归入 OP60。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>4 人（50-3，7 帧一致）；50-5/50-5b 为 2 人跪姿/蹲姿</div>
+<div><span class="lbl">工装 / 设备清单</span>专用重型运输台车（限速 5 Km/h）；黄色吊具（2830 kg，XW0375）；红色作业平台（1000kg MAX）；黄色龙门起重机；灰色支撑框架；带阶梯白色登高平台；手动扳手</div>
+<div><span class="lbl">FOD 防护物</span>绿色轴心保护套（贯穿全程）；上部部件透明塑料膜；法兰孔位透明塑料保护塞</div>
+<div><span class="lbl">状态序列</span>转运 → 吊运推进 → 支撑框架撤除 → 登高平台就位 → 对中落座 → 落座后边缘紧固 → 间隙检查</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>涡轮模块重量（无法与 2830 kg 比对）；力矩值；结合面允许间隙</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">50-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="34"><img loading="lazy" data-shot="shot037.jpg" alt="S34"><span>S34</span></a></div><div class="tc">03:38.97–03:41.63</div><button class="playbtn" data-start="218.97" data-end="221.63" data-label="50-1 涡轮模块转运准备与防护罩处理">▶ 播放片段 03:38.97–03:41.63</button></td>
+<td><b>涡轮模块转运准备与防护罩处理</b><details class="nt"><summary>备注</summary><div>首轮识读为「调整防护罩」，复核帧显示为向上拉扯/移除</div></details></td>
+<td>工人站在灰色移动台车上，向上拉扯覆盖在发动机部件上的灰色防护罩</td>
+<td>专用重型运输台车（带脚轮）、黄色安全围栏</td>
+<td>MAXIMUM SPEED 5 Km/h（转运台车限速）</td>
+<td>无检验动作</td>
+<td>画面显示台车限速标识；人员防护装备未确证</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>防护罩拆装时机要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="35"><img loading="lazy" data-shot="shot038.jpg" alt="S35"><span>S35</span></a></div><div class="tc">03:41.63–03:47.77</div><button class="playbtn" data-start="221.63" data-end="227.77" data-label="50-2 涡轮模块工位流转与吊具承载核对">▶ 播放片段 03:41.63–03:47.77</button></td>
+<td><b>涡轮模块工位流转与吊具承载核对</b><details class="nt"><summary>备注</summary><div>首轮识读的「CALL FOR TECHNICAL LIFT」与复核识读的「CALL FOR ENGINEERING LIFT」不一致，且复核帧中该文字未出现，已移入 unreadable_texts</div></details></td>
+<td>两名工人在灰色金属框架内的圆形核心机模块旁协同操作</td>
+<td>专用运输台车、橙色 A 字架、蓝色多层工具车、黄色吊具</td>
+<td>吊具标识 2830 kg；XW0375</td>
+<td>无检验动作；吊具额定载荷与部件重量的匹配核对方式未获取</td>
+<td>画面显示佩戴眼镜</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>涡轮模块重量（无法与 2830 kg 比对）</li><li>吊具校验有效期</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="36"><img loading="lazy" data-shot="shot039.jpg" alt="S36"><span>S36</span></a></div><div class="tc">03:47.77–04:09.90</div><button class="playbtn" data-start="227.77" data-end="249.90" data-label="50-3 涡轮模块吊运推进">▶ 播放片段 03:47.77–04:09.90</button></td>
+<td><b>涡轮模块吊运推进</b><details class="nt"><summary>备注</summary><div>22.1s 镜头内未捕捉到对接完成；对中与对接持续进行中 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>黄色龙门吊吊运大型圆筒形模块；部件悬空倾斜，底部由绿色支撑杆与灰色框架托举</td>
+<td>黄色龙门起重机、吊索具、橙色定位工装架、蓝色工作台</td>
+<td>红色平台标识 1000kg MAX</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套；红色平台有承载上限标识</td>
+<td class="small"><span class="lbl">人员</span>4 人（左侧 1、中间 2、右侧 1），7 帧一致<br><span class="lbl">FOD 防护</span>绿色轴心保护套贯穿全程<br><span class="lbl">状态序列</span>部件悬空倾斜 → 底部由绿色支撑杆与灰色框架托举</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对接定位基准</li><li>平台承载与实际载荷核对</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-3b</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="36"><img loading="lazy" data-shot="shot040.jpg" alt="S36"><span>S36</span></a></div><div class="tc">03:47.77–04:09.90</div><button class="playbtn" data-start="227.77" data-end="249.90" data-label="50-3b 涡轮模块下部支撑框架撤除">▶ 播放片段 03:47.77–04:09.90</button></td>
+<td><b>涡轮模块下部支撑框架撤除</b><details class="nt"><summary>备注</summary><div>由 235.7s、238.8s 两帧确证 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>部件下方的灰色支撑框架下降并脱离部件，1 人弯腰操作该框架；框架完全移出画面后部件完全悬空</td>
+<td>灰色支撑框架、黄色龙门起重机</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="small"><span class="lbl">人员</span>1 人弯腰操作框架<br><span class="lbl">状态序列</span>框架托举 → 框架下降脱离 → 框架移出 → 部件完全悬空</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-3c</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="36"><img loading="lazy" data-shot="shot041.jpg" alt="S36"><span>S36</span></a></div><div class="tc">03:47.77–04:09.90</div><button class="playbtn" data-start="227.77" data-end="249.90" data-label="50-3c 登高平台就位与高位对接作业">▶ 播放片段 03:47.77–04:09.90</button></td>
+<td><b>登高平台就位与高位对接作业</b><details class="nt"><summary>备注</summary><div>由 242.0s、245.2s、248.3s 三帧确证 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>部件被吊高并转为竖直；前景出现带阶梯的白色登高平台，2 人登上平台作业；部件移向左侧另一大型组件并升至对接高度</td>
+<td>带阶梯的白色登高平台、黄色龙门起重机</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="small"><span class="lbl">人员</span>2 人登上登高平台作业，另有多人分布四周<br><span class="lbl">姿态/通道</span>登高平台作业<br><span class="lbl">状态序列</span>部件吊高转竖直 → 登高平台就位 → 人员登台 → 部件移向对接位并升至对接高度</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="37"><img loading="lazy" data-shot="shot042.jpg" alt="S37"><span>S37</span></a></div><div class="tc">04:09.90–04:19.10</div><button class="playbtn" data-start="249.90" data-end="259.10" data-label="50-4 涡轮模块下压对接">▶ 播放片段 04:09.90–04:19.10</button></td>
+<td><b>涡轮模块下压对接</b></td>
+<td>将上方涡轮模块向下压入/对接至下方燃烧室模块；一人手持黄黑电动工具，一人扶中心轴</td>
+<td>绿色吊装轴心/定位导向杆、手持式电动工具（黄黑色）</td>
+<td>手套标识 MAPA</td>
+<td>无检验动作</td>
+<td>画面显示佩戴防割手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>下压行程与到位判据</li><li>电动工具规格与力矩</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="38"><img loading="lazy" data-shot="shot043.jpg" alt="S38"><span>S38</span></a></div><div class="tc">04:19.10–04:32.30</div><button class="playbtn" data-start="259.10" data-end="272.30" data-label="50-5 涡轮模块对中落座">▶ 播放片段 04:19.10–04:32.30</button></td>
+<td><b>涡轮模块对中落座</b><details class="nt"><summary>备注</summary><div>【修正】原「悬停对中」仅覆盖前 1/3；原 note 中「透明包裹部件在复核帧中未确认，已删除」的结论被 4 帧密集抽样推翻，已恢复 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>涡轮模块悬停于燃烧室上方对中；2 人分蹲两侧双手扶银色钟罩形部件，绿色轴露出；随后部件落到底部模块上</td>
+<td>外部吊具、手持式电动工具</td>
+<td>—</td>
+<td>画面显示手扶边缘对准与目视间隙动作；量具与允许间隙未获取</td>
+<td>画面显示佩戴护目镜、防割手套</td>
+<td class="small"><span class="lbl">人员</span>2 人，双人对称跪姿<br><span class="lbl">姿态/通道</span>跪姿 → 蹲姿<br><span class="lbl">FOD 防护</span>上部部件覆透明塑料膜（4 帧一致，恢复此前被删除的表述）</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对中精度要求与量具</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-5b</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="38"><img loading="lazy" data-shot="shot044.jpg" alt="S38"><span>S38</span></a></div><div class="tc">04:19.10–04:32.30</div><button class="playbtn" data-start="259.10" data-end="272.30" data-label="50-5b 涡轮模块落座后边缘紧固">▶ 播放片段 04:19.10–04:32.30</button></td>
+<td><b>涡轮模块落座后边缘紧固</b><details class="nt"><summary>备注</summary><div>由 267.4s、270.7s 两帧确证；不得据此推断存在力矩控制 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>部件已完全落到底部模块上；1 人蹲姿持黄色工具在边缘持续紧固</td>
+<td>黄色手持工具（电动/气动，类型未确证）</td>
+<td>—</td>
+<td>画面显示紧固作业持续；力矩值、紧固顺序、复检方式均未获取</td>
+<td>画面显示佩戴手套</td>
+<td class="small"><span class="lbl">人员</span>1 人蹲姿作业<br><span class="lbl">姿态/通道</span>蹲姿</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>力矩值</li><li>紧固顺序与遍数</li><li>复检方式</li><li>工具校准状态</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-6</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="39"><img loading="lazy" data-shot="shot045.jpg" alt="S39"><span>S39</span></a></div><div class="tc">04:32.30–04:38.03</div><button class="playbtn" data-start="272.30" data-end="278.03" data-label="50-6 结合面间隙检查">▶ 播放片段 04:32.30–04:38.03</button></td>
+<td><b>结合面间隙检查</b></td>
+<td>人员自下而上仰视检查两模块结合部</td>
+<td>—</td>
+<td>—</td>
+<td>画面显示目视检查结合面；量具、允许间隙与判定标准均未获取</td>
+<td>画面显示佩戴护目镜</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>塞尺规格：素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>允许间隙值</li><li>量具规格</li><li>检验记录表单</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-7</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="40"><img loading="lazy" data-shot="shot046.jpg" alt="S40"><span>S40</span></a></div><div class="tc">04:38.03–04:41.37</div><button class="playbtn" data-start="278.03" data-end="281.37" data-label="50-7 法兰孔位 FOD 防护">▶ 播放片段 04:38.03–04:41.37</button></td>
+<td><b>法兰孔位 FOD 防护</b><details class="nt"><summary>备注</summary><div>首轮识读为「黄色保护盖帽」，复核帧为透明塑料塞，已改写</div></details></td>
+<td>静态特写：带多个圆孔的金属环形结构边缘，部分孔内装有透明塑料塞</td>
+<td>透明塑料保护塞</td>
+<td>—</td>
+<td>静态画面，仅可作为状态记录，不构成检验动作</td>
+<td>画面显示未紧固孔位装有保护塞</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>保护塞规格与数量：素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>保护塞规格、数量与更换规则</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">50-8</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="41"><img loading="lazy" data-shot="shot047.jpg" alt="S41"><span>S41</span></a></div><div class="tc">04:41.37–04:44.43</div><button class="playbtn" data-start="281.37" data-end="284.43" data-label="50-8 法兰螺栓紧固">▶ 播放片段 04:41.37–04:44.43</button></td>
+<td><b>法兰螺栓紧固</b><details class="nt"><summary>备注</summary><div>工具形态在多次识读中互不一致（开口/套筒扳手、棘轮扳手、杆状工具），均不采信；不得据此推断存在力矩控制</div></details></td>
+<td>工人手持细长银色杆状工具接触法兰螺栓部位（未见明确拧紧动作）</td>
+<td>细长银色杆状工具 + 黑色手柄（类型未确证）</td>
+<td>—</td>
+<td>画面显示手持杆状工具接触螺栓部位；是否执行紧固、力矩值、紧固顺序均未获取</td>
+<td>画面显示佩戴手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>力矩值</li><li>紧固顺序与遍数</li><li>复检方式</li><li>工具校准状态</li></ul></td>
+<td class="evcell"><span class="ev evC">C</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP60">
+<h3><span class="opno">OP60</span>风扇模块与核心机连接</h3>
+<div class="opmeta">
+<span>镜头范围：S42–S50</span>
+<span>时间码：04:44.70–05:45.90</span>
+<span>字幕依据：S42–S49 字幕为「将风扇模块与其他模块连接」；S50 无字幕</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>核心机调整 → 吊装 → 对接，逻辑成立。S50 的技术复核属工艺准备，不宜作为装配工步。</div><div class="warn"><b>顺序/归属提示：</b>S42 字幕已属本工序，但时间上紧接 OP50 末尾，两工序边界由字幕切换点确定。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>2–3 人合力推动；5–6 人环形平台作业</div>
+<div><span class="lbl">工装 / 设备清单</span>橙色带轮转运台车（FORK LIFT）；黄色龙门吊架；大型圆形装配工作台；红色环形升降平台；多屏工作站</div>
+<div><span class="lbl">FOD 防护物</span>环形部件内侧大面积红色防护布；红色圆形保护罩（RRT096094）</div>
+<div><span class="lbl">状态序列</span>模块推动就位 → 风扇模块悬空 → 下降 → 进入平台中心孔 → 人工扶边缘引导 → 入位后对位贴合</div>
+<div><span class="lbl">自动化 / 机械化</span>多屏工作站（屏幕内容不可读）</div>
+<div><span class="lbl">待确认问题</span>对接定位基准与间隙要求；多屏工作站屏幕内容</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">60-0</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="42"><img loading="lazy" data-shot="shot048.jpg" alt="S42"><span>S42</span></a></div><div class="tc">04:44.70–04:45.90</div><button class="playbtn" data-start="284.70" data-end="285.90" data-label="60-0 合拢后管路线束整理">▶ 播放片段 04:44.70–04:45.90</button></td>
+<td><b>合拢后管路线束整理</b><details class="nt"><summary>备注</summary><div>本镜头字幕已切换为「将风扇模块与其他模块连接」，是 OP50 与 OP60 的分界镜头</div></details></td>
+<td>三名技术人员围绕发动机进行装配作业；红色保护罩内侧喷涂 STD 字样（仅 1 次识读）</td>
+<td>红色柔性防护罩、橙色支撑架</td>
+<td>红色保护罩内侧喷涂 STD 字样（仅 1 次识读）</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜</td>
+<td class="small"><span class="lbl">FOD 防护</span>红色柔性防护罩覆盖环形件内侧大面积</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>线束固定方式与间距要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">60-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="43"><img loading="lazy" data-shot="shot049.jpg" alt="S43"><span>S43</span></a><a class="thumb" href="#" data-shot="44"><img loading="lazy" data-shot="shot050.jpg" alt="S44"><span>S44</span></a></div><div class="tc">04:45.90–04:50.43</div><button class="playbtn" data-start="288.17" data-end="290.43" data-label="60-1 核心机模块工位调整">▶ 播放片段 04:48.17–04:50.43</button></td>
+<td><b>核心机模块工位调整</b><details class="nt"><summary>备注</summary><div>【修正】时间区间扩展至 04:44.70，纳入缝隙 285.90–288.17s；该段此前被完全漏掉</div></details></td>
+<td>多名工人推拉并旋转放置在橙色转运工装上的核心机模块；缝隙帧显示 2 人合力推动内部套红色保护罩的大型圆形模块</td>
+<td>橙色带轮发动机转运台车、地面黄色引导线</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面中人员防护装备未确证</td>
+<td class="small"><span class="lbl">人员</span>2–3 人合力推动<br><span class="lbl">FOD 防护</span>环形部件内侧大面积红色防护布/垫</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>工位定位基准</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">60-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="45"><img loading="lazy" data-shot="shot051.jpg" alt="S45"><span>S45</span></a><a class="thumb" href="#" data-shot="46"><img loading="lazy" data-shot="shot052.jpg" alt="S46"><span>S46</span></a></div><div class="tc">04:50.43–04:53.37</div><button class="playbtn" data-start="290.43" data-end="293.37" data-label="60-2 对接前模块两侧协同操作">▶ 播放片段 04:50.43–04:53.37</button></td>
+<td><b>对接前模块两侧协同操作</b><details class="nt"><summary>备注</summary><div>首轮识读为「红色螺旋气管吹扫清洁」；复核帧显示画面中存在螺旋气管，但无吹扫清洁动作证据，且两人手持物为黄色控制器。不得据此推断存在压缩空气清洁工序</div></details></td>
+<td>两名工人分立模块两侧，各持一个黄色手持控制器（有线缆拖出）进行操作</td>
+<td>黄色手持控制器（工业遥控手柄形态）、橙色带轮转运台车</td>
+<td>转运托盘侧面标识 FORK LIFT</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>控制器功能与被控设备</li><li>对接前清洁要求（画面未体现）</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">60-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="47"><img loading="lazy" data-shot="shot053.jpg" alt="S47"><span>S47</span></a><a class="thumb" href="#" data-shot="48"><img loading="lazy" data-shot="shot054.jpg" alt="S48"><span>S48</span></a></div><div class="tc">04:53.63–05:04.83</div><button class="playbtn" data-start="293.63" data-end="304.83" data-label="60-3 风扇模块吊装就位准备">▶ 播放片段 04:53.63–05:04.83</button></td>
+<td><b>风扇模块吊装就位准备</b></td>
+<td>S47 工人仰视观察风扇模块；S48 工人戴手套双手上举托住被吊起的风扇模块底部</td>
+<td>黄色龙门吊架、吊装索具、金属格栅平台</td>
+<td>红色圆形保护罩标签编号 RRT096094</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜、手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>人工引导时的站位要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">60-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="49"><img loading="lazy" data-shot="shot055.jpg" alt="S49"><span>S49</span></a></div><div class="tc">05:04.83–05:44.83</div><button class="playbtn" data-start="304.83" data-end="344.83" data-label="60-4 风扇模块吊装下放引导入位">▶ 播放片段 05:04.83–05:44.83</button></td>
+<td><b>风扇模块吊装下放引导入位</b><details class="nt"><summary>备注</summary><div>【拆分】原 60-4 覆盖 40.0s 镜头，拆为本工步与 60-4b；人数在两次独立识读中不一致（3/8/7/6 与 5–6），仅作区间参考，不作为编制依据 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>部件悬在环形升降平台上方 → 持续下降 → 进入平台中心孔内 → 人员用手扶部件边缘引导 → 继续下沉至仅露顶端法兰面</td>
+<td>大型圆形装配工作台、红色安全围栏、车间顶部黄色行车吊具</td>
+<td>现场标识 NO STEP（具体所在物体未确证）</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜；现场有 NO STEP 标识</td>
+<td class="small"><span class="lbl">人员</span>5–6 人，分布在红色环形升降平台内外<br><span class="lbl">姿态/通道</span>环形升降平台作业<br><span class="lbl">状态序列</span>悬空 → 下降 → 进入平台中心孔 → 人工扶边缘引导 → 下沉至仅露顶端法兰面</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对接定位基准与间隙要求</li></ul></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">60-4b</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="49"><img loading="lazy" data-shot="shot056.jpg" alt="S49"><span>S49</span></a></div><div class="tc">05:04.83–05:44.83</div><button class="playbtn" data-start="304.83" data-end="344.83" data-label="60-4b 风扇模块入位后人工对位与贴合操作">▶ 播放片段 05:04.83–05:44.83</button></td>
+<td><b>风扇模块入位后人工对位与贴合操作</b><details class="nt"><summary>备注</summary><div>由 331.0s、334.1s、337.1s、340.2s、343.3s 五帧确证；有效动作集中在前段，后段约 22 秒静止 【时间码说明】本工步为镜头内分段，无独立时间码；时间区间取所属镜头全区间，分段位置见 phase_in_shot，分段时点未独立复核。</div></details></td>
+<td>部件大部分落入后，人员围洞口用手操作部件下部；动作趋缓，后段约 22 秒画面状态无变化</td>
+<td>大型圆形装配工作台、红色安全围栏、车间顶部黄色行车吊具</td>
+<td>现场标识 NO STEP（具体所在物体未确证）</td>
+<td>画面显示人工对位操作；对位精度要求与判据未获取</td>
+<td>画面显示佩戴护目镜；现场有 NO STEP 标识</td>
+<td class="small"><span class="lbl">人员</span>5–6 人围绕洞口操作<br><span class="lbl">姿态/通道</span>环形升降平台作业<br><span class="lbl">状态序列</span>部件大部分落入 → 人员围洞口操作下部 → 动作趋缓 → 静置</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>对接定位基准与间隙要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">60-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="50"><img loading="lazy" data-shot="shot057.jpg" alt="S50"><span>S50</span></a></div><div class="tc">05:44.83–05:45.90</div><button class="playbtn" data-start="344.83" data-end="345.90" data-label="60-5 技术复核（工艺准备，非装配工步）">▶ 播放片段 05:44.83–05:45.90</button></td>
+<td><b>技术复核（工艺准备，非装配工步）</b><details class="nt"><summary>备注</summary><div>【修正】S50 镜头本身仅 1.07s（05:44.83–05:45.90）。GAP11（345.90–348.03s）虽为同一画面延续，但位于 OP60 与 OP70 的交界，不计入本工步；此前写入的 05:44.83–05:48.03 越界，已撤销。屏幕内容仍不可读。</div></details></td>
+<td>三名技术人员围坐控制台前，观看多块显示屏并讨论</td>
+<td>多屏电脑工作站、笔记本、带轮设备架</td>
+<td>工位编号 HB1-1（2 次识读为 HB1-1，1 次为 H81-1）</td>
+<td>无检验动作；屏幕显示内容未识读</td>
+<td>无</td>
+<td class="small"><span class="lbl">人员</span>3 人围坐<br><span class="lbl">自动化</span>多屏工作站（屏幕显示图纸与数据，内容不可读）</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>屏幕内容与复核内容</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP70">
+<h3><span class="opno">OP70</span>风扇转子组件安装</h3>
+<div class="opmeta">
+<span>镜头范围：S51–S55</span>
+<span>时间码：05:48.03–06:57.50</span>
+<span>字幕依据：S51–S55 字幕均为「安装风扇叶片」</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>字幕为「安装风扇叶片」，但画面内容为吊运、定位工装调整、风扇转子吊装与装入机匣，没有任何叶片逐片安装的画面。风扇叶片装入风扇盘、锁紧、编号配重与保险等核心工步素材未覆盖。</div><div class="warn"><b>顺序/归属提示：</b>与 OP40 的 40-2/40-3 高度重合，疑为同一装配事件被剪辑拆到两处，见 OP40 的 sequence_warning。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>1–3 人；70-2b 为 1–2 人扶装置操作</div>
+<div><span class="lbl">工装 / 设备清单</span>桥式起重机（KONECRANES）；黄色框架工装；白色可运动装置（带软管与工具头）；黄色重型定位工装；白色方形框架工装；红色带轮工作平台（带黄色踏板与护栏）</div>
+<div><span class="lbl">FOD 防护物</span>风扇机匣中心轴头绿色保护套；进气口橙色布罩</div>
+<div><span class="lbl">状态序列</span>黄色框架调整 → 装置进场 → 插入中心孔 → 保持作业 → 装置撤出停放 → 转子自框架起吊 → 贴合核心机前端 → 红色平台就位与登台</div>
+<div><span class="lbl">自动化 / 机械化</span>白色可运动装置（带黑色波纹软管与圆柱工具头，蓝色标识末尾「us」）</div>
+<div><span class="lbl">待确认问题</span>白色装置的型号、功能与作业内容；装置标识完整字样；70-3 定位工装是否带手轮与锁紧机构</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">70-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="51"><img loading="lazy" data-shot="shot058.jpg" alt="S51"><span>S51</span></a></div><div class="tc">05:48.03–05:58.30</div><button class="playbtn" data-start="348.03" data-end="358.30" data-label="70-1 核心机吊运至叶片安装工位">▶ 播放片段 05:48.03–05:58.30</button></td>
+<td><b>核心机吊运至叶片安装工位</b><details class="nt"><summary>备注</summary><div>首轮识读为「垂直吊起、人员在控制台前注视」，复核帧为倾斜状态、仰头观察，已改写</div></details></td>
+<td>发动机模块被吊具吊起（呈倾斜状态）；一名工人仰头观察</td>
+<td>桥式起重机、专用吊具及钢丝绳索</td>
+<td>起重机标识 KONECRANES</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊具额定载荷</li><li>被吊件重量</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">70-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="52"><img loading="lazy" data-shot="shot059.jpg" alt="S52"><span>S52</span></a></div><div class="tc">05:58.80–06:02.80</div><button class="playbtn" data-start="358.30" data-end="377.10" data-label="70-2 黄色框架工装调整">▶ 播放片段 05:58.30–06:17.10</button></td>
+<td><b>黄色框架工装调整</b><details class="nt"><summary>备注</summary><div>【拆分】原 70-2「对齐法兰」被 19 帧密集抽样推翻；镜头前 5 帧无白色装置，仅有黄色框架调整作业</div></details></td>
+<td>1–2 名工人在黄色框架旁调整/移动框架；1 人蹲在框架底部附近</td>
+<td>黄色框架工装</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>法兰连接参数</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">70-2b</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="52"><img loading="lazy" data-shot="shot060.jpg" alt="S52"><span>S52</span></a></div><div class="tc">06:03.70–06:10.70</div><button class="playbtn" data-start="358.30" data-end="377.10" data-label="70-2b 白色可运动装置伸入机匣中心作业">▶ 播放片段 05:58.30–06:17.10</button></td>
+<td><b>白色可运动装置伸入机匣中心作业</b><details class="nt"><summary>备注</summary><div>【裁决】19 帧密集抽样确证该装置可运动：363.7s 进场 → 364.7s 插入中心孔 → 保持作业 → 370.7s 起撤出。这是全片唯一经确证的自动化/机械化装置作业证据；装置具体功能不作推断</div></details></td>
+<td>一台白色装置（带黑色波纹软管、末端圆柱形工具头）自左侧进场 → 末端工具头伸入发动机中心孔 → 保持作业约 6 秒 → 工人扶装置操作</td>
+<td>白色可运动装置（带黑色波纹软管、圆柱工具头）</td>
+<td>装置侧面蓝色椭圆形标识，末尾字符「us」，完整字样未确证</td>
+<td>无检验动作；装置用途与作业内容未获取</td>
+<td>画面显示工人双手扶装置操作</td>
+<td class="small"><span class="lbl">人员</span>1–2 人扶装置操作<br><span class="lbl">FOD 防护</span>风扇机匣中心轴头有绿色保护套（6 帧一致）<br><span class="lbl">状态序列</span>装置进场 → 插入中心孔 → 保持作业 → 撤出<br><span class="lbl">自动化</span>白色可运动装置（带软管与工具头），蓝色标识末尾「us」</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>装置型号与功能</li><li>作业内容与参数</li><li>装置标识完整字样</li></ul></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">70-2c</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="52"><img loading="lazy" data-shot="shot061.jpg" alt="S52"><span>S52</span></a></div><div class="tc">06:10.70–06:16.60</div><button class="playbtn" data-start="358.30" data-end="377.10" data-label="70-2c 装置撤出并停放">▶ 播放片段 05:58.30–06:17.10</button></td>
+<td><b>装置撤出并停放</b><details class="nt"><summary>备注</summary><div>由 370.7s、371.7s、372.6s、373.6s、374.6s、375.6s、376.6s 七帧确证</div></details></td>
+<td>装置向左上方回撤，末端退出中心孔并完全脱离发动机区域，停在画面左侧；此后画面静止无人员动作</td>
+<td>白色可运动装置</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>无</td>
+<td class="small"><span class="lbl">状态序列</span>装置回撤 → 退出中心孔 → 脱离发动机区域 → 停放左侧 → 画面静止</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><span class="na">—</span></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">70-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="53"><img loading="lazy" data-shot="shot062.jpg" alt="S53"><span>S53</span></a></div><div class="tc">06:17.10–06:23.37</div><button class="playbtn" data-start="377.10" data-end="383.37" data-label="70-3 风扇盘定位工装调整">▶ 播放片段 06:17.10–06:23.37</button></td>
+<td><b>风扇盘定位工装调整</b><details class="nt"><summary>备注</summary><div>首轮识读的「操作手轮对准叶片根部」「动平衡」在复核帧中无画面支持，已收窄；手套标识 L36 / L39T 读数不一致，已移入 unreadable_texts</div></details></td>
+<td>一名工人背对镜头，右手搭在黄绿色工装架上</td>
+<td>黄绿色工装架（贴有白色标签，小字不可读）；是否带手轮与锁紧机构未确证</td>
+<td>—</td>
+<td>画面显示工人接触工装架；是否执行定位、定位精度要求均未获取</td>
+<td>画面显示佩戴护目镜、手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>定位精度要求</li><li>工装编号与校验有效期</li></ul></td>
+<td class="evcell"><span class="ev evC">C</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">70-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="54"><img loading="lazy" data-shot="shot063.jpg" alt="S54"><span>S54</span></a></div><div class="tc">06:23.37–06:40.97</div><button class="playbtn" data-start="383.37" data-end="400.97" data-label="70-4 风扇转子自框架工装起吊并移至核心机前端对准">▶ 播放片段 06:23.37–06:40.97</button></td>
+<td><b>风扇转子自框架工装起吊并移至核心机前端对准</b><details class="nt"><summary>备注</summary><div>【裁决】5 帧确证状态序列。修正两处：① 转子全程为竖直姿态，非水平；② 终点为「贴近核心机前端并对准」，未见完全贴合或松钩，不得表述为已装入。L54_03 确证 1 人弯腰整理地面黑色地垫。</div></details></td>
+<td>已装叶片的风扇转子竖直放置在白色方形框架工装内（尚未起吊，吊具不可见）→ 黄色吊带受力将转子吊起并脱离框架 → 悬空向右移动 → 贴近核心机前端开口并对准</td>
+<td>白色方形框架工装、黄色吊带 → 黄色吊具（带横梁）、黑色橡胶地垫</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套</td>
+<td class="small"><span class="lbl">人员</span>1–3 人（起点 1 人扶转子边缘；中段 2 人；末段 3 人）<br><span class="lbl">状态序列</span>转子竖直置于白色框架工装 → 起吊脱离框架 → 悬空右移 → 贴近核心机前端对准</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊具额定载荷</li><li>转子重量</li></ul></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">70-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="55"><img loading="lazy" data-shot="shot064.jpg" alt="S55"><span>S55</span></a></div><div class="tc">06:40.97–06:57.50</div><button class="playbtn" data-start="400.97" data-end="417.50" data-label="70-5 转子保持悬吊下红色移动平台就位与登台辅助定位">▶ 播放片段 06:40.97–06:57.50</button></td>
+<td><b>转子保持悬吊下红色移动平台就位与登台辅助定位</b><details class="nt"><summary>备注</summary><div>【裁决】5/5 帧确证转子始终悬吊。修正三处：① 无「推拉/稳定平台」动作，平台为静止入画；② 登台为 1 人，非 2 人；③ 末帧转子已接触机匣前缘但吊具仍保持张力，未见松钩，属安装过程而非安装完成。原名「风扇转子装入机匣」不成立，装入动作未在本镜头完成。</div></details></td>
+<td>转子始终由黄色夹具与绿色吊索悬吊（5/5 帧受力，未落地、未脱钩）；镜头中后段出现一台红色护栏、银色支架、黄色踏板的移动式工作平台，平台静止未被人推动；1 人登上该平台面向机匣与悬吊转子做辅助定位；另有 1 人在银色梯子上作业</td>
+<td>黄色夹具、绿色吊索、红色护栏移动式工作平台（银色支架、黄色踏板）、银色梯子</td>
+<td>—</td>
+<td>画面显示登台后有辅助定位动作；检查项目与判据未获取</td>
+<td>画面中人员未见明显防护装备，见 OBS-2</td>
+<td class="small"><span class="lbl">人员</span>2–3 人（1 人在银色梯子、1 人登上红色平台、1 人站立观察）<br><span class="lbl">姿态/通道</span>银色梯子 + 红色移动工作平台<br><span class="lbl">状态序列</span>转子悬吊 → 平台入画（静止）→ 1 人登台 → 转子贴近机匣前缘（吊具仍受力）</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>装入定位基准</li><li>叶尖间隙要求</li></ul></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP80">
+<h3><span class="opno">OP80</span>总装收尾与试车台就位</h3>
+<div class="opmeta">
+<span>镜头范围：S56–S67</span>
+<span>时间码：06:57.50–08:32.83</span>
+<span>字幕依据：S56–S64 字幕为「组装完毕进行试车」；S65–S67 无字幕</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>字幕原文为「组装完毕进行试车」，但素材仅覆盖总装收尾、标识确认、吊运至试车台与试车前状态；试车过程本身（点火、慢车、额定、停车、数据判读、合格判定）素材完全未覆盖，已列入「未覆盖工序」清单。工序名据此改为「总装收尾与试车台就位」，不承诺未覆盖的试车。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>2 人跟随监护；80-1 为高空平台作业</div>
+<div><span class="lbl">工装 / 设备清单</span>黄色剪叉式高空作业平台（Haulotte）；专用水平吊装夹具；黄色轨道吊车；大型圆形试验舱体；蓝色吊具</div>
+<div><span class="lbl">FOD 防护物</span>进气口白色保护罩/堵盖</div>
+<div><span class="lbl">状态序列</span>整流罩区域高空作业 → 整机起吊 → 空中姿态调整 → 水平悬吊横移至试车台 → 就位</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>试车过程全部未覆盖；整机重量；吊具额定载荷</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">80-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="56"><img loading="lazy" data-shot="shot065.jpg" alt="S56"><span>S56</span></a></div><div class="tc">06:57.50–07:04.83</div><button class="playbtn" data-start="417.50" data-end="424.83" data-label="80-1 反推整流罩区域高空作业">▶ 播放片段 06:57.50–07:04.83</button></td>
+<td><b>反推整流罩区域高空作业</b><details class="nt"><summary>备注</summary><div>首轮识读为「使用手动工具紧固螺栓/卡扣」，复核帧未确认，已收窄</div></details></td>
+<td>工人在黄色升降平台上俯身作业，另一人触碰管线</td>
+<td>黄色剪叉式高空作业平台（Haulotte）</td>
+<td>整流罩标识 C of G POSITION / SLN027994 / DFW 82865 / SERIAL NO. 201□</td>
+<td>无检验动作；具体作业内容未确证</td>
+<td>高空作业平台；画面可见整流罩上的 C of G 标识，其含义未从画面确证</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>整流罩闭合紧固要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="57"><img loading="lazy" data-shot="shot066.jpg" alt="S57"><span>S57</span></a></div><div class="tc">07:04.83–07:09.63</div><button class="playbtn" data-start="424.83" data-end="429.63" data-label="80-2 外观面板检查与标识核对">▶ 播放片段 07:04.83–07:09.63</button></td>
+<td><b>外观面板检查与标识核对</b></td>
+<td>戴手套的手触摸检查金属面板表面及螺栓孔附近区域</td>
+<td>—</td>
+<td>面板标识 S002F1；11F01-12</td>
+<td>画面显示手工触摸检查外观；检查项目、判据与记录方式未获取</td>
+<td>画面显示佩戴手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>外观检验项目与判据</li><li>记录表单号</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="58"><img loading="lazy" data-shot="shot067.jpg" alt="S58"><span>S58</span></a><a class="thumb" href="#" data-shot="59"><img loading="lazy" data-shot="shot068.jpg" alt="S59"><span>S59</span></a></div><div class="tc">07:09.63–07:29.23</div><button class="playbtn" data-start="429.63" data-end="449.23" data-label="80-3 整机标识与序列号确认（静态）">▶ 播放片段 07:09.63–07:29.23</button></td>
+<td><b>整机标识与序列号确认（静态）</b><details class="nt"><summary>备注</summary><div>S59 的重量标识三次识读为 77KG / 77kg / 770KG，已移入 unreadable_texts</div></details></td>
+<td>S58 发动机悬挂静态展示，背景人员围观；S59 发动机组件悬挂于厂房钢结构下</td>
+<td>顶部行车吊梁、黄色支撑框架</td>
+<td>TRENT XWB / NOMINAL NOZZLE / SN 201□ / DFW</td>
+<td>静态画面，仅可作为状态记录，不构成检验动作</td>
+<td>无</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>整机序列号完整值</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="60"><img loading="lazy" data-shot="shot069.jpg" alt="S60"><span>S60</span></a><a class="thumb" href="#" data-shot="61"><img loading="lazy" data-shot="shot070.jpg" alt="S61"><span>S61</span></a></div><div class="tc">07:29.23–07:47.90</div><button class="playbtn" data-start="449.23" data-end="467.90" data-label="80-4 整机起吊">▶ 播放片段 07:29.23–07:47.90</button></td>
+<td><b>整机起吊</b><details class="nt"><summary>备注</summary><div>【修正】本工步原引用 S60 / S61，第 7 轮修正时曾被误改为仅 S60，导致 S61 失去覆盖，已恢复。S61 画面内容本轮未复核。</div></details></td>
+<td>整机被黄色顶部吊具悬空吊起</td>
+<td>专用水平吊装夹具、黄色轨道吊车、黄色金属防护栏</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示吊运过程双人跟随；试车台外围设安全护栏</td>
+<td class="small"><span class="lbl">FOD 防护</span>进气口白色保护罩/堵盖</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊具额定载荷</li><li>整机重量</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-4b</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="60"><img loading="lazy" data-shot="shot071.jpg" alt="S60"><span>S60</span></a></div><div class="tc">07:29.23–07:42.03</div><button class="playbtn" data-start="449.23" data-end="462.03" data-label="80-4b 整机空中姿态调整">▶ 播放片段 07:29.23–07:42.03</button></td>
+<td><b>整机空中姿态调整</b><details class="nt"><summary>备注</summary><div>【时间码说明】本工步为 S60 镜头内分段，无独立时间码；时间区间取 S60 全区间，分段位置见 phase_in_shot。此前写入的 07:32.00–07:42.03 为无依据的推算值，已撤销。</div></details></td>
+<td>整机在空中多次旋转调整姿态：尾喷管朝镜头 → 白色进气道正面朝镜头露出风扇叶片 → 再次调整</td>
+<td>专用水平吊装夹具、黄色轨道吊车</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示两名人员跟随监护</td>
+<td class="small"><span class="lbl">状态序列</span>起吊 → 尾喷管朝镜头 → 进气道朝镜头 → 再次调整姿态</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊具额定载荷</li><li>整机重量</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="62"><img loading="lazy" data-shot="shot072.jpg" alt="S62"><span>S62</span></a></div><div class="tc">07:47.90–07:53.37</div><button class="playbtn" data-start="467.90" data-end="473.37" data-label="80-5 试车前技术文件复核">▶ 播放片段 07:47.90–07:53.37</button></td>
+<td><b>试车前技术文件复核</b><details class="nt"><summary>备注</summary><div>本工步未做专项复核帧核验</div></details></td>
+<td>三名技术人员在办公控制区翻阅纸质文件并交流</td>
+<td>电脑显示器、纸质技术文档</td>
+<td>—</td>
+<td>无检验动作；文件性质（是否为履历本/工艺卡）未确证</td>
+<td>非生产作业区</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>文件名称与表单号</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-6</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="63"><img loading="lazy" data-shot="shot073.jpg" alt="S63"><span>S63</span></a></div><div class="tc">07:53.37–07:57.10</div><button class="playbtn" data-start="473.37" data-end="477.10" data-label="80-6 试车台架操作">▶ 播放片段 07:53.37–07:57.10</button></td>
+<td><b>试车台架操作</b><details class="nt"><summary>备注</summary><div>首轮识读判定为三维动画，复核帧为实拍（背景可见办公桌、键盘），已修订；原 OBS-10 删除</div></details></td>
+<td>一只手握住银色金属球头手柄进行操作</td>
+<td>银色金属手柄装置、键盘鼠标</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>无</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>手柄功能与操作规程</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-7</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="64"><img loading="lazy" data-shot="shot074.jpg" alt="S64"><span>S64</span></a><a class="thumb" href="#" data-shot="65"><img loading="lazy" data-shot="shot075.jpg" alt="S65"><span>S65</span></a></div><div class="tc">07:57.10–08:17.63</div><button class="playbtn" data-start="477.10" data-end="497.63" data-label="80-7 试车台就位状态记录（静态）">▶ 播放片段 07:57.10–08:17.63</button></td>
+<td><b>试车台就位状态记录（静态）</b><details class="nt"><summary>备注</summary><div>【裁决】原判「静态展示」不成立：10 帧密集抽样确证 S65 为整机水平悬吊横移；首帧与末帧仅见墙面与立柱。此前两轮复核分别读作「白色圆筒部件」与「发动机倒挂」，均不采信</div></details></td>
+<td>S64 发动机前端在圆形试验舱开口前静态展示；S65 整机（白色进气道 + 银色机匣 + 密集管线）由蓝色吊具水平悬吊，自左向右横移通过画面并移出</td>
+<td>大型圆形试验舱体、黄色平台护栏、钢结构楼梯</td>
+<td>画面时间戳 26.May 2017 13:57:44</td>
+<td>画面为转运过程，非检验动作</td>
+<td>无</td>
+<td class="small"><span class="lbl">状态序列</span>S65：画面仅见墙面与立柱 → 整机自左侧入画 → 水平悬吊右移 → 移出画面 → 回到墙面与立柱</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>试车前检查项目与判据</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">80-8</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="66"><img loading="lazy" data-shot="shot076.jpg" alt="S66"><span>S66</span></a><a class="thumb" href="#" data-shot="67"><img loading="lazy" data-shot="shot077.jpg" alt="S67"><span>S67</span></a></div><div class="tc">08:19.10–08:32.83</div><button class="playbtn" data-start="499.10" data-end="512.83" data-label="80-8 部件标识与重量参数复核">▶ 播放片段 08:19.10–08:32.83</button></td>
+<td><b>部件标识与重量参数复核</b><details class="nt"><summary>备注</summary><div>【修正】C-DUCT / SN 2012 标识在缝隙 497.63–499.10s 已出现，标识起点早于 S66；GAP12 构成 S66 读数的独立第二来源</div></details></td>
+<td>S66 静态展示发动机外壳标识；S67 人员伸手触摸/检查发动机外壳边缘</td>
+<td>—</td>
+<td>C of G / PRESSURE BRICKS / TRENT XWB C-DUCT / SN 2012 / SLN 032213 / WEIGHT 773 Kg / TRENT XWB NOMINAL NOZZLE SN 2012 / DFW 83433</td>
+<td>画面显示人工触摸检查外壳；检查项目与判据未获取</td>
+<td>画面可见 C of G 标识，其含义未从画面确证</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>标识与实物一致性核对方式</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section><section class="op" id="OP90">
+<h3><span class="opno">OP90</span>试车后下架、防护包装与发运</h3>
+<div class="opmeta">
+<span>镜头范围：S68–S79</span>
+<span>时间码：08:32.83–09:50.25</span>
+<span>字幕依据：S68–S78 字幕为「试车通过打包运走」；S79 无字幕</span>
+<span>工序级证据：<span class="ev evA">A</span></span>
+</div>
+<div class="nature"><b>工序说明：</b>下架 → 防护包装 → 起吊转运 → 装车 → 特种运输接驳。缺试车后分解检查/孔探与放行签署环节。</div><div class="opsum">
+<div class="opsumh">工序级要素汇总</div>
+<div class="sumgrid">
+<div><span class="lbl">人员配置</span>2–3 人；90-5 引导人员穿反光背心、戴安全帽</div>
+<div><span class="lbl">工装 / 设备清单</span>灰色防护罩；橙色工业吊装带；绿色与蓝色绑带；厂房顶部行车；蓝色带轮运输托架；平板运输车；重型卡车</div>
+<div><span class="lbl">FOD 防护物</span>尾部红色柔性保护罩；灰色防护包装布</div>
+<div><span class="lbl">状态序列</span>发动机检查 → 尾部保护罩安装 → 防护罩覆盖 → 整体包覆绑带 → 顶部收口封扎 → 起吊转运 → 落位装车 → 卷帘门开启与车辆就位</div>
+<div><span class="lbl">自动化 / 机械化</span>素材未体现</div>
+<div><span class="lbl">待确认问题</span>包装材料规格；运输方案与超限许可；试车后放行签署</div>
+<div class="load"><span class="lbl">承载核对</span>不可校验：除压气机模块总重 2030 KGS 外，其余被吊件重量均缺失</div>
+</div></div>
+<div class="tablewrap"><table class="steps">
+<thead><tr>
+<th style="width:52px">工步</th><th style="width:150px">截图 / 时间码</th><th style="width:160px">工步名称</th>
+<th style="width:190px">操作内容（画面观察）</th><th style="width:140px">工装 / 工具</th>
+<th style="width:150px">铭牌与标识参数</th><th style="width:170px">检验相关（无判据）</th>
+<th style="width:150px">安全相关（画面观察）</th>
+<th style="width:190px">作业要素（人员 / 工位 / 姿态 / FOD / 状态序列 / 自动化）</th>
+<th style="width:140px">记录 / 量具 / 材料 / 检验点</th>
+<th style="width:140px">已知缺失要素</th><th style="width:66px">证据</th>
+</tr></thead>
+<tbody><tr>
+<td class="no">90-1</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="68"><img loading="lazy" data-shot="shot078.jpg" alt="S68"><span>S68</span></a></div><div class="tc">08:32.83–08:42.50</div><button class="playbtn" data-start="512.83" data-end="522.50" data-label="90-1 试车台位标识确认与发动机检查">▶ 播放片段 08:32.83–08:42.50</button></td>
+<td><b>试车台位标识确认与发动机检查</b><details class="nt"><summary>备注</summary><div>首轮识读为「调整悬挂部件位置」，复核帧为仰视检查发动机前端，已改写</div></details></td>
+<td>两名工人仰视并检查被吊起的发动机前端（风扇叶片处）</td>
+<td>起重机、发动机专用支撑架</td>
+<td>Testbed 61；看板标语 Proud to test the world&#x27;s most efficient aero engines</td>
+<td>画面显示人工目视检查；检查项目与判据未获取</td>
+<td>画面中人员防护装备未确证</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>试车后检查项目与判据</li><li>放行签署</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-2</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="69"><img loading="lazy" data-shot="shot079.jpg" alt="S69"><span>S69</span></a></div><div class="tc">08:42.50–08:47.60</div><button class="playbtn" data-start="522.50" data-end="527.60" data-label="90-2 管路接头作业与油液容器配置">▶ 播放片段 08:42.50–08:47.60</button></td>
+<td><b>管路接头作业与油液容器配置</b><details class="nt"><summary>备注</summary><div>本工步未做专项复核帧核验</div></details></td>
+<td>工人手持工具对发动机内部管路接头处进行操作，旁有红蓝相间的容器</td>
+<td>手持工具、流体容器（红色盖、蓝色桶身）</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴护目镜、手套</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>油液牌号与用量：素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>油液牌号</li><li>加注/回收量</li><li>接头拆解要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-3</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="70"><img loading="lazy" data-shot="shot080.jpg" alt="S70"><span>S70</span></a></div><div class="tc">08:48.20–09:00.20</div><button class="playbtn" data-start="528.20" data-end="540.20" data-label="90-3 发动机尾部红色保护罩吊装与安装固定">▶ 播放片段 08:48.20–09:00.20</button></td>
+<td><b>发动机尾部红色保护罩吊装与安装固定</b><details class="nt"><summary>备注</summary><div>【裁决·推翻此前结论】第 5 轮审查报告称「前半段静态、后半段安装保护罩」，本次 4 帧密集抽样不支持：L70_01 已显示保护罩悬吊靠近且有 2 名工人在场，L70_02–L70_04 均为多人按压扶持作业，全镜头无静态段。原 90-3/90-3b 拆分已撤销。另：发动机本体由红色吊带悬吊，非落地状态。</div></details></td>
+<td>发动机由红色吊带悬吊；红色柔性保护罩由吊带悬吊靠近发动机尾部 → 贴合尾部 → 多名工人按压、扶持保护罩进行定位与固定；镜头全程均有工人作业，无静态段</td>
+<td>红色吊带、红色柔性保护罩</td>
+<td>保护罩警示文字 REMOVE BEFORE FLIGHT（前半句识读不一致，见存疑清单）</td>
+<td>画面显示多人按压/扶持定位；安装到位判据未获取</td>
+<td>画面显示 3–4 人协同作业</td>
+<td class="small"><span class="lbl">人员</span>3–4 人（1 人站立观察、2 人按压扶持、1 人在平台）<br><span class="lbl">姿态/通道</span>平台 + 地面配合<br><span class="lbl">FOD 防护</span>尾部红色柔性保护罩<br><span class="lbl">状态序列</span>保护罩悬吊靠近 → 贴合发动机尾部 → 多人按压扶持 → 定位固定</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>完工检验项目与判据</li></ul></td>
+<td class="evcell"><span class="ev evA">A</span><div class="evl">动作</div><span class="ev evB">B</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-4</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="71"><img loading="lazy" data-shot="shot081.jpg" alt="S71"><span>S71</span></a><a class="thumb" href="#" data-shot="72"><img loading="lazy" data-shot="shot082.jpg" alt="S72"><span>S72</span></a><a class="thumb" href="#" data-shot="73"><img loading="lazy" data-shot="shot083.jpg" alt="S73"><span>S73</span></a><a class="thumb" href="#" data-shot="74"><img loading="lazy" data-shot="shot084.jpg" alt="S74"><span>S74</span></a></div><div class="tc">09:00.17–09:09.70</div><button class="playbtn" data-start="540.20" data-end="552.30" data-label="90-4 发动机防护包装（防护罩覆盖）">▶ 播放片段 09:00.20–09:12.30</button></td>
+<td><b>发动机防护包装（防护罩覆盖）</b><details class="nt"><summary>备注</summary><div>【拆分】原 90-4 覆盖 4 个镜头与 1 处缝隙，拆为本工步与 90-4b/90-4c</div></details></td>
+<td>工人将灰色防护罩拉起覆盖发动机并整理系带；S74 掀起防护罩露出内部管路结构</td>
+<td>灰色防护罩、橙色工业吊装带、塑料卡扣</td>
+<td>防护罩标识 DANGER DO NOT PUSH ON BAG；Rolls-Royce；Trent XWB；WARNING AERO ENGINE</td>
+<td>无检验动作</td>
+<td>画面显示防护罩有 DANGER DO NOT PUSH ON BAG 警示语；作业人员着短袖短裤、未戴手套，见 OBS-3</td>
+<td class="small"><span class="lbl">人员</span>2–3 人协同</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>包装材料规格：素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>包装材料规格</li><li>包装方式与防护等级要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-4b</td>
+<td class="shotcell"><div class="noshot">素材未覆盖</div><div class="tc">09:09.70–09:11.10</div></td>
+<td><b>防护罩整体包覆与绑带固定</b><details class="nt"><summary>备注</summary><div>由 GAP15 两帧确证</div></details></td>
+<td>发动机被灰色防护布完全包裹成圆拱形，系绿色与蓝色绑带；2 人整理下方防护布边缘、露出内部金属结构</td>
+<td>灰色防护布、绿色与蓝色绑带</td>
+<td>—</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套情况不一致</td>
+<td class="small"><span class="lbl">人员</span>2 人<br><span class="lbl">状态序列</span>防护布完全包裹成圆拱形 → 系绿色与蓝色绑带 → 整理下方边缘</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>包装材料规格</li><li>绑扎方式与防护等级要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-4c</td>
+<td class="shotcell"><div class="noshot">素材未覆盖</div><div class="tc">09:12.30–09:15.80</div></td>
+<td><b>防护罩顶部收口封扎</b><details class="nt"><summary>备注</summary><div>由 GAP16 三帧确证</div></details></td>
+<td>戴眼镜工人向上拉扯并固定灰色防护布；仰视可见工人双手在顶部拉拽防护布</td>
+<td>灰色防护布</td>
+<td>防护布上印黑色「SERIAL NO. 104…」（仅 1 次识读，已移入 unreadable_texts）</td>
+<td>无检验动作</td>
+<td>画面显示佩戴手套情况不一致</td>
+<td class="small"><span class="lbl">人员</span>1–2 人<br><span class="lbl">姿态/通道</span>仰视顶部作业<br><span class="lbl">状态序列</span>向上拉扯防护布 → 顶部收口 → 继续顶部调整</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>封扎方式与材料规格</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evC">C</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-5</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="75"><img loading="lazy" data-shot="shot085.jpg" alt="S75"><span>S75</span></a><a class="thumb" href="#" data-shot="76"><img loading="lazy" data-shot="shot086.jpg" alt="S76"><span>S76</span></a><a class="thumb" href="#" data-shot="77"><img loading="lazy" data-shot="shot087.jpg" alt="S77"><span>S77</span></a></div><div class="tc">09:15.77–09:26.77</div><button class="playbtn" data-start="555.80" data-end="566.80" data-label="90-5 包装后起吊与空中转运">▶ 播放片段 09:15.80–09:26.80</button></td>
+<td><b>包装后起吊与空中转运</b><details class="nt"><summary>备注</summary><div>时间区间扩展至 09:26.77，纳入缝隙 565.4–565.8s</div></details></td>
+<td>行车通过吊具将蓝色托架及包装好的发动机吊起并空中平移；地面人员引导指挥</td>
+<td>厂房顶部行车、专用吊具横梁、蓝色带轮发动机运输托架、蓝色绑带</td>
+<td>立柱标牌 Equipment Delivery</td>
+<td>无检验动作</td>
+<td>画面显示地面引导人员穿黄色反光背心，远处人员佩戴安全帽</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>吊具额定载荷</li><li>包装后总重</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-6</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="78"><img loading="lazy" data-shot="shot088.jpg" alt="S78"><span>S78</span></a></div><div class="tc">09:26.80–09:37.60</div><button class="playbtn" data-start="566.80" data-end="577.60" data-label="90-6 落位至平板运输车">▶ 播放片段 09:26.80–09:37.60</button></td>
+<td><b>落位至平板运输车</b></td>
+<td>工人合力将包装好的发动机组件放置到地面平板运输车上</td>
+<td>行车、专用吊具横梁、蓝色运输托架、平板运输车</td>
+<td>Equipment Delivery；Rolls-Royce；Trent XWB</td>
+<td>无检验动作</td>
+<td>画面显示前景人员穿黄色反光背心</td>
+<td class="na">画面未体现</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>落位固定方式与绑扎要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr><tr>
+<td class="no">90-7</td>
+<td class="shotcell"><div class="thumbs"><a class="thumb" href="#" data-shot="79"><img loading="lazy" data-shot="shot089.jpg" alt="S79"><span>S79</span></a></div><div class="tc">09:37.60–09:50.25</div><button class="playbtn" data-start="577.60" data-end="590.25" data-label="90-7 特种运输车辆接驳">▶ 播放片段 09:37.60–09:50.25</button></td>
+<td><b>特种运输车辆接驳</b><details class="nt"><summary>备注</summary><div>【修正】原判「静态展示」不成立，含卷帘门开启动作；镜头末段为品牌片尾卡，属素材伪影，不计入工艺内容</div></details></td>
+<td>透过卷帘门底部缝隙可见卡车格栅与车牌；卷帘门升起后完整露出红白相间重型卡车车头，挡风玻璃贴 CONVOI EXCEPTIONNEL 标识；镜头末段约 1.5 秒为纯白背景 + 蓝色 Rolls-Royce Logo 的品牌片尾卡</td>
+<td>重型卡车（红白警示条纹保险杠）</td>
+<td>CONVOI EXCEPTIONNEL（特种运输）；VD. VLIST；车牌 BV-VJ-05</td>
+<td>无检验动作</td>
+<td>画面标识表明属特种运输（超限/大件）</td>
+<td class="small"><span class="lbl">状态序列</span>卷帘门缝隙 → 卷帘门升起 → 车头完整露出 → 强光过曝 → 片尾卡</td>
+<td class="small"><span class="lbl">记录</span>素材不可提供<br><span class="lbl">量具</span>素材不可提供<br><span class="lbl">材料</span>素材不可提供<br><span class="lbl">检验点</span>素材不可提供</td>
+<td class="small"><ul class="miss"><li>运输方案与超限许可要求</li></ul></td>
+<td class="evcell"><span class="ev evB">B</span><div class="evl">动作</div><span class="ev evA">A</span><div class="evl">参数</div></td>
+</tr></tbody></table></div>
+</section>
+
+<h2>三、工艺参数与标识（可采信）</h2>
+<div class="card">
+<h4>工艺参数（1 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>转运台车限速</td><td class="val">MAXIMUM SPEED 5 Km/h</td>
+<td>S34</td><td>OP50</td><td class="evcell"><span class="ev evA">A</span></td></tr></tbody></table></div><h4>工装能力（7 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>黄色吊具额定起重量</td><td class="val">WLL 155 Kg</td>
+<td>S04 / S05</td><td>OP10</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>包装箱叉车作业限制</td><td class="val">WHEN COMPACT LOAD FROM THIS SIDE；FORK GUIDE ACCESS FOR USE IN COMPACT POSITION ONLY</td>
+<td>S03</td><td>OP00</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>燃烧室模块工装使用限制</td><td class="val">LIFT TOOL ONLY</td>
+<td>S15 / S16</td><td>OP20</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>涡轮模块吊具额定载荷</td><td class="val">2830 kg</td>
+<td>S35</td><td>OP50</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>红色作业平台承载上限</td><td class="val">1000kg MAX</td>
+<td>S36</td><td>OP50</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>转运托盘标识</td><td class="val">FORK LIFT</td>
+<td>S45 / S46</td><td>OP60</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>燃烧室模块工装起吊点标识</td><td class="val">LIFT POINT 9.5t</td>
+<td>S16</td><td>OP20</td><td class="evcell"><span class="ev evB">B</span></td></tr></tbody></table></div><h4>物料标识（4 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>压气机模块部件重量</td><td class="val">COMPONENT WEIGHT = 970 KGS</td>
+<td>S18</td><td>OP30</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>压气机模块容器重量</td><td class="val">CONTAINER WEIGHT = 1060 KGS</td>
+<td>S18</td><td>OP30</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>压气机模块总重</td><td class="val">TOTAL WEIGHT = 2030 KGS</td>
+<td>S18</td><td>OP30</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>C-DUCT 重量与标识</td><td class="val">WEIGHT 773 Kg；SN 2012；SLN 032213；PRESSURE BRICKS；C of G</td>
+<td>S66</td><td>OP80</td><td class="evcell"><span class="ev evA">A</span></td></tr></tbody></table></div><h4>标识追溯（10 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>压气机模块标识</td><td class="val">IP COMPRESSOR MODULE TRENT XWB；31T148；S/N-025</td>
+<td>S18 / S20</td><td>OP30</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>吊具编号</td><td class="val">XW0375</td>
+<td>S35</td><td>OP50</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>保护罩标签编号</td><td class="val">RRT096094</td>
+<td>S47</td><td>OP60</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>整流罩标识</td><td class="val">C of G POSITION；SLN027994；DFW 82865；SERIAL NO. 201□</td>
+<td>S56</td><td>OP80</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>面板标识</td><td class="val">S002F1；11F01-12</td>
+<td>S57</td><td>OP80</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>喷管标识</td><td class="val">TRENT XWB NOMINAL NOZZLE；SN 201□（S58）/ SN 2012（S66）；DFW</td>
+<td>S58 / S66</td><td>OP80</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>喷管部件号</td><td class="val">DFW 83433</td>
+<td>S66</td><td>OP80</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>红色结构喷涂日期标识</td><td class="val">09/16</td>
+<td>S14</td><td>OP10</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>白色可运动装置标识</td><td class="val">蓝色椭圆形标识，末尾字符「us」，完整字样未确证</td>
+<td>S52</td><td>OP70</td><td class="evcell"><span class="ev evB">B</span></td></tr><tr><td>尾部保护罩警示文字（后半句）</td><td class="val">REMOVE BEFORE FLIGHT</td>
+<td>S70</td><td>OP90</td><td class="evcell"><span class="ev evB">B</span></td></tr></tbody></table></div><h4>安全标识（2 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>禁止踩踏标识</td><td class="val">NO STEP（2 次识读可读，1 次未确认）</td>
+<td>S32 / S33 / S49</td><td>OP40 / OP60</td><td class="evcell"><span class="ev evB">B</span></td></tr><tr><td>防护罩警示语</td><td class="val">DANGER DO NOT PUSH ON BAG；WARNING AERO ENGINE</td>
+<td>S71 / S72 / S74</td><td>OP90</td><td class="evcell"><span class="ev evA">A</span></td></tr></tbody></table></div><h4>防护用品（1 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>防护手套型号与等级</td><td class="val">MAPA（品牌可读）；EN388（仅 1 次识读）；型号数字位不可读</td>
+<td>S21</td><td>OP30</td><td class="evcell"><span class="ev evB">B</span></td></tr></tbody></table></div><h4>环境信息（7 条）</h4>
+<div class="tablewrap"><table class="params">
+<thead><tr><th style="width:200px">项目</th><th>数值 / 标识</th><th style="width:110px">镜头</th>
+<th style="width:80px">工序</th><th style="width:60px">证据</th></tr></thead>
+<tbody><tr><td>工位编号</td><td class="val">HB1-1（另有 1 次识读为 H81-1，未确证）</td>
+<td>S50</td><td>OP60</td><td class="evcell"><span class="ev evB">B</span></td></tr><tr><td>桥式起重机品牌</td><td class="val">KONECRANES</td>
+<td>S51</td><td>OP70</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>试车画面时间戳</td><td class="val">26.May 2017 13:57:44</td>
+<td>S64</td><td>OP80</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>试车台编号</td><td class="val">Testbed 61</td>
+<td>S68</td><td>OP90</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>试车台标语</td><td class="val">Proud to test the world&#x27;s most efficient aero engines</td>
+<td>S68</td><td>OP90</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>交付区域标识</td><td class="val">Equipment Delivery</td>
+<td>S75–S78</td><td>OP90</td><td class="evcell"><span class="ev evA">A</span></td></tr><tr><td>运输车辆标识</td><td class="val">CONVOI EXCEPTIONNEL；VD. VLIST；车牌 BV-VJ-05</td>
+<td>S79</td><td>OP90</td><td class="evcell"><span class="ev evA">A</span></td></tr></tbody></table></div>
+</div>
+
+<h2>四、素材未覆盖的环节与全局缺失要素</h2>
+<div class="card">
+<h4>素材完全未覆盖的工序环节（10 项，不在工步表内）</h4><ul><li>装配前零部件清洗与尺寸/配合检查</li><li>转子动平衡</li><li>风扇叶片配重与叶尖间隙测量</li><li>密封性/气密试验</li><li>整机称重与重心测量</li><li>无损检测</li><li>风扇叶片逐片装入风扇盘、锁紧与保险（原以占位工步 70-0 登记，第 8 轮已从工步表移除）</li><li>试车过程本身（点火、慢车、额定、停车、数据判读、合格判定）（原以占位工步 80-9 登记，第 8 轮已从工步表移除）</li><li>试车后分解检查/孔探与放行签署</li><li>履历本与适航文件签署</li></ul>
+<h4>全篇缺失的工艺要素</h4><ul><li>材料（润滑剂、密封剂、螺纹锁固胶、清洗剂）：0 条</li><li>量具（塞尺、百分表、水平仪、扭矩扳手校准状态）：0 条</li><li>检验点/停止点（H 点/W 点）：0 条</li><li>记录表单号：0 条</li><li>环境条件（洁净度、温湿度）：0 条</li><li>人员资质与工位编制：0 条</li><li>工时/节拍：0 条</li><li>全部力矩值、公差、配合间隙、检验判据：0 条</li></ul>
+</div>
+
+<footer>
+本文件由公开视频素材自动拆解生成，仅用于「智能工艺设计」课题的工艺要素抽取方法验证，不构成可执行的工艺规程，不得作为现场作业依据。<br>
+素材版权归属原上传者（航空Plus（B站）），本文件仅作内部研究参考，不对外分发。
+</footer>
+</main>
+
+<div id="lb" role="dialog" aria-modal="true">
+<div class="box">
+<img id="lbimg" alt="">
+<div class="vidbox">
+<video id="lbvid" controls preload="none" muted playsinline></video>
+<button id="lbstart" class="bigplay">▶ 点击播放</button>
+</div>
+<div class="cap" id="lbcap"></div>
+<div class="bar">
+<button id="lbprev">◀ 上一镜头</button>
+<button id="lbnext">下一镜头 ▶</button>
+<button id="lbplay">▶ 播放该镜头片段</button>
+<button id="lbimgbtn">🖼 查看截图</button>
+<button id="lbclose">关闭（Esc）</button>
+</div>
+<div class="err" id="lberr"></div>
+<div class="hint">← → 切换镜头　|　空格 播放/暂停　|　Esc 或单击空白处关闭</div>
+</div>
+</div>
+
+<script>
+var REG = [{"shot": 1, "start": 0.0, "end": 5.87, "op": "OP00", "opName": "素材说明与物流接收（非工艺内容）", "step": "00-1", "stepName": "片头标识（素材说明）", "action": "片头字幕卡，无操作"}, {"shot": 2, "start": 5.87, "end": 14.5, "op": "OP00", "opName": "素材说明与物流接收（非工艺内容）", "step": "00-2", "stepName": "总装车间工装与物流器具配置（静态展示）", "action": "车间静态环境展示，无操作"}, {"shot": 3, "start": 14.9, "end": 26.5, "op": "OP00", "opName": "素材说明与物流接收（非工艺内容）", "step": "00-3", "stepName": "包装箱叉车作业标识核对", "action": "静态特写包装箱侧面标识，无操作"}, {"shot": 4, "start": 26.5, "end": 30.17, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-1", "stepName": "吊具与风扇模块外部部件连接", "action": "两名工人协同将黄色吊具安装并调整到风扇模块外部部件上；部件呈倾斜悬吊姿态，1 人双手在部件上操作"}, {"shot": 5, "start": 30.17, "end": 31.57, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-1", "stepName": "吊具与风扇模块外部部件连接", "action": "两名工人协同将黄色吊具安装并调整到风扇模块外部部件上；部件呈倾斜悬吊姿态，1 人双手在部件上操作"}, {"shot": 6, "start": 34.87, "end": 35.9, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-2", "stepName": "部件吊起与空中转运", "action": "天车吊起部件，工人单手扶吊具引导移动定位"}, {"shot": 7, "start": 36.8, "end": 40.93, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-3", "stepName": "附件箱体安装紧固", "action": "工人双手紧固灰色箱体与工装连接处的紧固件"}, {"shot": 8, "start": 40.93, "end": 42.2, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-4", "stepName": "外部部件与机匣对接", "action": "工人扶吊具协助部件向机匣对接；另一人在旁待命观察；缝隙帧显示复杂金属组件对接到左侧大型银色环形结构"}, {"shot": 9, "start": 43.0, "end": 43.9, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-4", "stepName": "外部部件与机匣对接", "action": "工人扶吊具协助部件向机匣对接；另一人在旁待命观察；缝隙帧显示复杂金属组件对接到左侧大型银色环形结构"}, {"shot": 10, "start": 43.9, "end": 46.47, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-5", "stepName": "外部机构装配与位置调整", "action": "S10 为金属结构特写（无人物）；S11 工人双手接触圆柱形金属件并做调整"}, {"shot": 11, "start": 46.47, "end": 49.0, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-5", "stepName": "外部机构装配与位置调整", "action": "S10 为金属结构特写（无人物）；S11 工人双手接触圆柱形金属件并做调整"}, {"shot": 12, "start": 49.0, "end": 53.83, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-6", "stepName": "红黑相间部件内部紧固作业", "action": "工人持黑色杆状工具对红黑相间部件内部进行操作"}, {"shot": 13, "start": 53.83, "end": 59.7, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-7", "stepName": "外部硬管安装紧固", "action": "工人在大型部件上方对细长金属硬管进行手部装配操作"}, {"shot": 14, "start": 59.7, "end": 72.37, "op": "OP10", "opName": "风扇机匣模块外部附件安装", "step": "10-8", "stepName": "外部系统集成状态记录（静态）", "action": "静态展示已密集布置管路、线缆、阀门的环形壳体，无人员操作"}, {"shot": 15, "start": 72.37, "end": 87.03, "op": "OP20", "opName": "燃烧室模块部装", "step": "20-1", "stepName": "燃烧室模块在独立工位就位", "action": "两名工人将银色环形部件下放至黄色底座并扶正固定"}, {"shot": 16, "start": 87.03, "end": 107.47, "op": "OP20", "opName": "燃烧室模块部装", "step": "20-2", "stepName": "银色环形部件吊装叠放至燃烧室模块", "action": "带蓝色保护盖的银色环形部件自上方下降，落在黄色圆形转盘底座上与下方模块组合；随后 2 人分立两侧扶部件微调"}, {"shot": 17, "start": 107.47, "end": 111.07, "op": "OP20", "opName": "燃烧室模块部装", "step": "20-4", "stepName": "核心机组合完成状态记录（静态）", "action": "静态展示竖立的银色核心机组件，无人员操作"}, {"shot": 18, "start": 111.07, "end": 115.37, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-1", "stepName": "压气机模块包装箱移除与重量信息核对", "action": "两人合力推拉大型木箱，将其从压气机模块上方移开"}, {"shot": 19, "start": 115.37, "end": 116.97, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-2", "stepName": "机匣外部线缆与保护帽状态记录（静态）", "action": "静态展示带焊缝的银色钣金件上一根带黄色保护帽的线缆，无人员操作"}, {"shot": 20, "start": 116.97, "end": 120.33, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-3", "stepName": "压气机模块吊装与垂直对接引导", "action": "两名技术人员引导上方悬吊的银色锥形部件向下对接"}, {"shot": 21, "start": 120.33, "end": 123.8, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-4", "stepName": "外部管路接头紧固", "action": "工人双手握持长柄扳手拧紧管路接头螺母；缝隙帧显示白手套用工具拧紧六角螺母接头的极近特写"}, {"shot": 22, "start": 126.47, "end": 129.93, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-5", "stepName": "金属管路螺纹接头对接", "action": "两根金属管通过螺纹接头对接；工人双手扶住并调整管路位置"}, {"shot": 23, "start": 130.07, "end": 131.0, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-5", "stepName": "金属管路螺纹接头对接", "action": "两根金属管通过螺纹接头对接；工人双手扶住并调整管路位置"}, {"shot": 24, "start": 131.0, "end": 135.0, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-6", "stepName": "合拢后外部线束整理", "action": "技术人员在核心机旁触碰/调整悬挂的带红色标签线缆"}, {"shot": 25, "start": 135.0, "end": 147.67, "op": "OP30", "opName": "燃烧室模块与压气机模块连接", "step": "30-7", "stepName": "燃烧室模块与压气机模块合拢", "action": "部件已落位在银色漏斗状底座上；两名工人均坐姿在部件中下部作业（无悬吊模块）"}, {"shot": 26, "start": 147.67, "end": 185.93, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-1", "stepName": "核心机段吊运下降", "action": "黄色吊具悬吊银色大型圆柱形部件（带蓝色圆形标记）竖直下降；地面人员为观察/监护角色"}, {"shot": 27, "start": 185.93, "end": 190.37, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-2", "stepName": "转子组件沿中心导向轴套入", "action": "绿色圆柱形吊具垂直向下，连接上方悬挂的发动机部件；S28 为无人员静态下降过程"}, {"shot": 28, "start": 190.57, "end": 193.87, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-2", "stepName": "转子组件沿中心导向轴套入", "action": "绿色圆柱形吊具垂直向下，连接上方悬挂的发动机部件；S28 为无人员静态下降过程"}, {"shot": 29, "start": 193.87, "end": 207.97, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-3", "stepName": "转子组件落位与微调", "action": "上方银色圆筒形部件吊装下降，工人扶部件边缘引导与下方盘类部件对接"}, {"shot": 30, "start": 207.97, "end": 210.23, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-4", "stepName": "紧固件供给", "action": "紧固件在白色衬布上整齐陈列；缝隙帧显示戴灰色手套的手在台面上整理并拿起螺栓"}, {"shot": 31, "start": 210.9, "end": 213.9, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-4", "stepName": "紧固件供给", "action": "紧固件在白色衬布上整齐陈列；缝隙帧显示戴灰色手套的手在台面上整理并拿起螺栓"}, {"shot": 32, "start": 214.43, "end": 215.5, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-5", "stepName": "管路物料取用", "action": "工人从带弧形凹槽的白色物料架上取下弧形金属管件"}, {"shot": 33, "start": 217.37, "end": 218.17, "op": "OP40", "opName": "转子组件安装与装配物料准备", "step": "40-5", "stepName": "管路物料取用", "action": "工人从带弧形凹槽的白色物料架上取下弧形金属管件"}, {"shot": 34, "start": 218.97, "end": 221.63, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-1", "stepName": "涡轮模块转运准备与防护罩处理", "action": "工人站在灰色移动台车上，向上拉扯覆盖在发动机部件上的灰色防护罩"}, {"shot": 35, "start": 221.63, "end": 227.77, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-2", "stepName": "涡轮模块工位流转与吊具承载核对", "action": "两名工人在灰色金属框架内的圆形核心机模块旁协同操作"}, {"shot": 36, "start": 227.77, "end": 249.9, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-3", "stepName": "涡轮模块吊运推进", "action": "黄色龙门吊吊运大型圆筒形模块；部件悬空倾斜，底部由绿色支撑杆与灰色框架托举"}, {"shot": 37, "start": 249.9, "end": 259.1, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-4", "stepName": "涡轮模块下压对接", "action": "将上方涡轮模块向下压入/对接至下方燃烧室模块；一人手持黄黑电动工具，一人扶中心轴"}, {"shot": 38, "start": 259.1, "end": 272.3, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-5", "stepName": "涡轮模块对中落座", "action": "涡轮模块悬停于燃烧室上方对中；2 人分蹲两侧双手扶银色钟罩形部件，绿色轴露出；随后部件落到底部模块上"}, {"shot": 39, "start": 272.3, "end": 278.03, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-6", "stepName": "结合面间隙检查", "action": "人员自下而上仰视检查两模块结合部"}, {"shot": 40, "start": 278.03, "end": 281.37, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-7", "stepName": "法兰孔位 FOD 防护", "action": "静态特写：带多个圆孔的金属环形结构边缘，部分孔内装有透明塑料塞"}, {"shot": 41, "start": 281.37, "end": 284.43, "op": "OP50", "opName": "涡轮模块与燃烧室模块连接", "step": "50-8", "stepName": "法兰螺栓紧固", "action": "工人手持细长银色杆状工具接触法兰螺栓部位（未见明确拧紧动作）"}, {"shot": 42, "start": 284.7, "end": 285.9, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-0", "stepName": "合拢后管路线束整理", "action": "三名技术人员围绕发动机进行装配作业；红色保护罩内侧喷涂 STD 字样（仅 1 次识读）"}, {"shot": 43, "start": 288.17, "end": 289.1, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-1", "stepName": "核心机模块工位调整", "action": "多名工人推拉并旋转放置在橙色转运工装上的核心机模块；缝隙帧显示 2 人合力推动内部套红色保护罩的大型圆形模块"}, {"shot": 44, "start": 289.1, "end": 290.43, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-1", "stepName": "核心机模块工位调整", "action": "多名工人推拉并旋转放置在橙色转运工装上的核心机模块；缝隙帧显示 2 人合力推动内部套红色保护罩的大型圆形模块"}, {"shot": 45, "start": 290.43, "end": 291.77, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-2", "stepName": "对接前模块两侧协同操作", "action": "两名工人分立模块两侧，各持一个黄色手持控制器（有线缆拖出）进行操作"}, {"shot": 46, "start": 291.77, "end": 293.37, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-2", "stepName": "对接前模块两侧协同操作", "action": "两名工人分立模块两侧，各持一个黄色手持控制器（有线缆拖出）进行操作"}, {"shot": 47, "start": 293.63, "end": 299.9, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-3", "stepName": "风扇模块吊装就位准备", "action": "S47 工人仰视观察风扇模块；S48 工人戴手套双手上举托住被吊起的风扇模块底部"}, {"shot": 48, "start": 299.9, "end": 304.83, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-3", "stepName": "风扇模块吊装就位准备", "action": "S47 工人仰视观察风扇模块；S48 工人戴手套双手上举托住被吊起的风扇模块底部"}, {"shot": 49, "start": 304.83, "end": 344.83, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-4", "stepName": "风扇模块吊装下放引导入位", "action": "部件悬在环形升降平台上方 → 持续下降 → 进入平台中心孔内 → 人员用手扶部件边缘引导 → 继续下沉至仅露顶端法兰面"}, {"shot": 50, "start": 344.83, "end": 345.9, "op": "OP60", "opName": "风扇模块与核心机连接", "step": "60-5", "stepName": "技术复核（工艺准备，非装配工步）", "action": "三名技术人员围坐控制台前，观看多块显示屏并讨论"}, {"shot": 51, "start": 348.03, "end": 358.3, "op": "OP70", "opName": "风扇转子组件安装", "step": "70-1", "stepName": "核心机吊运至叶片安装工位", "action": "发动机模块被吊具吊起（呈倾斜状态）；一名工人仰头观察"}, {"shot": 52, "start": 358.3, "end": 377.1, "op": "OP70", "opName": "风扇转子组件安装", "step": "70-2", "stepName": "黄色框架工装调整", "action": "1–2 名工人在黄色框架旁调整/移动框架；1 人蹲在框架底部附近"}, {"shot": 53, "start": 377.1, "end": 383.37, "op": "OP70", "opName": "风扇转子组件安装", "step": "70-3", "stepName": "风扇盘定位工装调整", "action": "一名工人背对镜头，右手搭在黄绿色工装架上"}, {"shot": 54, "start": 383.37, "end": 400.97, "op": "OP70", "opName": "风扇转子组件安装", "step": "70-4", "stepName": "风扇转子自框架工装起吊并移至核心机前端对准", "action": "已装叶片的风扇转子竖直放置在白色方形框架工装内（尚未起吊，吊具不可见）→ 黄色吊带受力将转子吊起并脱离框架 → 悬空向右移动 → 贴近核心机前端开口并对准"}, {"shot": 55, "start": 400.97, "end": 417.5, "op": "OP70", "opName": "风扇转子组件安装", "step": "70-5", "stepName": "转子保持悬吊下红色移动平台就位与登台辅助定位", "action": "转子始终由黄色夹具与绿色吊索悬吊（5/5 帧受力，未落地、未脱钩）；镜头中后段出现一台红色护栏、银色支架、黄色踏板的移动式工作平台，平台静止未被人推动；1 人登上该平台面向机匣与悬吊转子做辅助定位；另有 1 人在银色梯子上作业"}, {"shot": 56, "start": 417.5, "end": 424.83, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-1", "stepName": "反推整流罩区域高空作业", "action": "工人在黄色升降平台上俯身作业，另一人触碰管线"}, {"shot": 57, "start": 424.83, "end": 429.63, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-2", "stepName": "外观面板检查与标识核对", "action": "戴手套的手触摸检查金属面板表面及螺栓孔附近区域"}, {"shot": 58, "start": 429.63, "end": 439.5, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-3", "stepName": "整机标识与序列号确认（静态）", "action": "S58 发动机悬挂静态展示，背景人员围观；S59 发动机组件悬挂于厂房钢结构下"}, {"shot": 59, "start": 439.5, "end": 449.23, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-3", "stepName": "整机标识与序列号确认（静态）", "action": "S58 发动机悬挂静态展示，背景人员围观；S59 发动机组件悬挂于厂房钢结构下"}, {"shot": 60, "start": 449.23, "end": 462.03, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-4", "stepName": "整机起吊", "action": "整机被黄色顶部吊具悬空吊起"}, {"shot": 61, "start": 462.03, "end": 467.9, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-4", "stepName": "整机起吊", "action": "整机被黄色顶部吊具悬空吊起"}, {"shot": 62, "start": 467.9, "end": 473.37, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-5", "stepName": "试车前技术文件复核", "action": "三名技术人员在办公控制区翻阅纸质文件并交流"}, {"shot": 63, "start": 473.37, "end": 477.1, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-6", "stepName": "试车台架操作", "action": "一只手握住银色金属球头手柄进行操作"}, {"shot": 64, "start": 477.1, "end": 482.3, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-7", "stepName": "试车台就位状态记录（静态）", "action": "S64 发动机前端在圆形试验舱开口前静态展示；S65 整机（白色进气道 + 银色机匣 + 密集管线）由蓝色吊具水平悬吊，自左向右横移通过画面并移出"}, {"shot": 65, "start": 482.3, "end": 497.63, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-7", "stepName": "试车台就位状态记录（静态）", "action": "S64 发动机前端在圆形试验舱开口前静态展示；S65 整机（白色进气道 + 银色机匣 + 密集管线）由蓝色吊具水平悬吊，自左向右横移通过画面并移出"}, {"shot": 66, "start": 499.1, "end": 502.97, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-8", "stepName": "部件标识与重量参数复核", "action": "S66 静态展示发动机外壳标识；S67 人员伸手触摸/检查发动机外壳边缘"}, {"shot": 67, "start": 502.97, "end": 512.83, "op": "OP80", "opName": "总装收尾与试车台就位", "step": "80-8", "stepName": "部件标识与重量参数复核", "action": "S66 静态展示发动机外壳标识；S67 人员伸手触摸/检查发动机外壳边缘"}, {"shot": 68, "start": 512.83, "end": 522.5, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-1", "stepName": "试车台位标识确认与发动机检查", "action": "两名工人仰视并检查被吊起的发动机前端（风扇叶片处）"}, {"shot": 69, "start": 522.5, "end": 527.6, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-2", "stepName": "管路接头作业与油液容器配置", "action": "工人手持工具对发动机内部管路接头处进行操作，旁有红蓝相间的容器"}, {"shot": 70, "start": 528.2, "end": 540.2, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-3", "stepName": "发动机尾部红色保护罩吊装与安装固定", "action": "发动机由红色吊带悬吊；红色柔性保护罩由吊带悬吊靠近发动机尾部 → 贴合尾部 → 多名工人按压、扶持保护罩进行定位与固定；镜头全程均有工人作业，无静态段"}, {"shot": 71, "start": 540.2, "end": 543.3, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-4", "stepName": "发动机防护包装（防护罩覆盖）", "action": "工人将灰色防护罩拉起覆盖发动机并整理系带；S74 掀起防护罩露出内部管路结构"}, {"shot": 72, "start": 543.7, "end": 548.8, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-4", "stepName": "发动机防护包装（防护罩覆盖）", "action": "工人将灰色防护罩拉起覆盖发动机并整理系带；S74 掀起防护罩露出内部管路结构"}, {"shot": 73, "start": 548.9, "end": 549.7, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-4", "stepName": "发动机防护包装（防护罩覆盖）", "action": "工人将灰色防护罩拉起覆盖发动机并整理系带；S74 掀起防护罩露出内部管路结构"}, {"shot": 74, "start": 551.1, "end": 552.3, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-4", "stepName": "发动机防护包装（防护罩覆盖）", "action": "工人将灰色防护罩拉起覆盖发动机并整理系带；S74 掀起防护罩露出内部管路结构"}, {"shot": 75, "start": 555.8, "end": 560.9, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-5", "stepName": "包装后起吊与空中转运", "action": "行车通过吊具将蓝色托架及包装好的发动机吊起并空中平移；地面人员引导指挥"}, {"shot": 76, "start": 561.0, "end": 565.4, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-5", "stepName": "包装后起吊与空中转运", "action": "行车通过吊具将蓝色托架及包装好的发动机吊起并空中平移；地面人员引导指挥"}, {"shot": 77, "start": 565.8, "end": 566.8, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-5", "stepName": "包装后起吊与空中转运", "action": "行车通过吊具将蓝色托架及包装好的发动机吊起并空中平移；地面人员引导指挥"}, {"shot": 78, "start": 566.8, "end": 577.6, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-6", "stepName": "落位至平板运输车", "action": "工人合力将包装好的发动机组件放置到地面平板运输车上"}, {"shot": 79, "start": 577.6, "end": 590.25, "op": "OP90", "opName": "试车后下架、防护包装与发运", "step": "90-7", "stepName": "特种运输车辆接驳", "action": "透过卷帘门底部缝隙可见卡车格栅与车牌；卷帘门升起后完整露出红白相间重型卡车车头，挡风玻璃贴 CONVOI EXCEPTIONNEL 标识；镜头末段约 1.5 秒为纯白背景 + 蓝色 Rolls-Royce Logo 的品牌片尾卡"}];
+var VIDEO = "assets/assembly.mp4";
+var VURL = null;
+function buildVideoURL(){ return VIDEO; }
+var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg'),
+    lbvid = document.getElementById('lbvid'), lbcap = document.getElementById('lbcap'),
+    lberr = document.getElementById('lberr');
+var cur = -1, mode = 'img', clip = null;
+
+function fmt(t){ var m = Math.floor(t/60), s = t - m*60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s.toFixed(2); }
+
+function render(){
+  if (cur < 0) return;
+  var r = REG[cur];
+  lbcap.innerHTML = '<b>S' + String(r.shot).padStart(2,'0') + '</b>　' +
+    fmt(r.start) + '–' + fmt(r.end) + '（' + (r.end-r.start).toFixed(1) + ' s）<br>' +
+    r.op + ' ' + r.opName + '　|　工步 ' + r.step + '　' + r.stepName +
+    '<div class="dim">' + r.action + '</div>';
+  document.getElementById('lbprev').disabled = (cur === 0);
+  document.getElementById('lbnext').disabled = (cur === REG.length-1);
+}
+
+function showImg(){
+  mode = 'img'; clip = null;
+  lbvid.pause(); lbvid.style.display = 'none';
+  lbimg.style.display = 'block';
+  var th = document.querySelector('.thumb[data-shot="' + REG[cur].shot + '"] img');
+  lbimg.src = th ? th.src : '';
+  lberr.style.display = 'none';
+  document.getElementById('lbstart').style.display = 'none';
+  document.getElementById('lbplay').style.display = '';
+  document.getElementById('lbimgbtn').style.display = 'none';
+  render();
+}
+
+function showClip(a, b, label){
+  mode = 'vid'; clip = {a:a, b:b};
+  lbimg.style.display = 'none';
+  lbvid.style.display = 'block';
+  document.getElementById('lbplay').style.display = 'none';
+  document.getElementById('lbimgbtn').style.display = (cur >= 0 ? '' : 'none');
+  document.getElementById('lbprev').disabled = (cur <= 0);
+  document.getElementById('lbnext').disabled = (cur < 0 || cur >= REG.length-1);
+  lberr.style.display = 'none';
+  document.getElementById('lbstart').style.display = 'none';
+  if (cur >= 0) render();
+  else lbcap.innerHTML = '<b>片段</b>　' + fmt(a) + '–' + fmt(b) + (label ? '　' + label : '');
+  if (!lbvid.getAttribute('src')) {
+    lbvid.preload = 'auto';
+    lbvid.muted = true;
+    lbvid.src = buildVideoURL();
+    lbvid.onloadedmetadata = function(){ if (clip) lbvid.currentTime = clip.a; };
+    lbvid.onerror = function(){
+      lberr.style.display = 'block';
+      lberr.textContent = '视频片段加载失败。本文件已内嵌视频，不应依赖外部文件；若仍失败，请改用 Chrome 或 Edge 打开本文件，或点击「查看截图」查看该镜头的静态画面。';
+    };
+  }
+  lbvid.currentTime = a;
+  var p = lbvid.play();
+  if (p && p.catch) p.catch(function(){
+    document.getElementById('lbstart').style.display = 'block';
+  });
+}
+
+document.getElementById('lbstart').onclick = function(){
+  document.getElementById('lbstart').style.display = 'none';
+  var p = lbvid.play();
+  if (p && p.catch) p.catch(function(){
+    lberr.style.display = 'block';
+    lberr.textContent = '浏览器未允许播放，请使用播放器自带的播放按钮。';
+  });
+};
+
+lbvid.addEventListener('timeupdate', function(){
+  if (mode === 'vid' && clip && lbvid.currentTime >= clip.b){
+    lbvid.pause(); lbvid.currentTime = clip.a;
+  }
+});
+
+function open(i){ cur = i; lb.classList.add('on'); showImg(); }
+function close(){ lb.classList.remove('on'); lbvid.pause(); }
+
+document.addEventListener('click', function(ev){
+  var t = ev.target.closest('.thumb');
+  if (t){
+    ev.preventDefault();
+    var n = parseInt(t.getAttribute('data-shot'), 10);
+    for (var i=0;i<REG.length;i++) if (REG[i].shot === n){ open(i); break; }
+    return;
+  }
+  var p = ev.target.closest('.playbtn');
+  if (p){
+    ev.preventDefault();
+    var a = parseFloat(p.getAttribute('data-start')),
+        b = parseFloat(p.getAttribute('data-end')),
+        lb2 = p.getAttribute('data-label') || '';
+    cur = -1;
+    lb.classList.add('on');
+    showClip(a, b, lb2);
+    return;
+  }
+});
+
+document.getElementById('lbclose').onclick = close;
+document.getElementById('lbprev').onclick = function(){ if (cur > 0){ cur--; showImg(); } };
+document.getElementById('lbnext').onclick = function(){ if (cur < REG.length-1){ cur++; showImg(); } };
+document.getElementById('lbplay').onclick = function(){
+  var r = REG[cur]; showClip(r.start, r.end, 'S' + String(r.shot).padStart(2,'0'));
+};
+document.getElementById('lbimgbtn').onclick = function(){ if (cur >= 0) showImg(); };
+
+lb.addEventListener('click', function(ev){ if (ev.target === lb) close(); });
+
+document.addEventListener('keydown', function(ev){
+  if (!lb.classList.contains('on')) return;
+  if (ev.key === 'Escape') close();
+  else if (ev.key === 'ArrowLeft' && cur > 0){ cur--; showImg(); }
+  else if (ev.key === 'ArrowRight' && cur < REG.length-1){ cur++; showImg(); }
+  else if (ev.key === ' '){
+    ev.preventDefault();
+    if (mode === 'vid'){ if (lbvid.paused) lbvid.play(); else lbvid.pause(); }
+  }
+});
+</script>
+<script src="assets/shots.js"></script>
+<script>(function(){var m=window.AERO_SHOTS||{};document.querySelectorAll("img[data-shot]").forEach(function(i){var u=m[i.getAttribute("data-shot")];if(u)i.src=u;});})();</script>
+</body></html>
