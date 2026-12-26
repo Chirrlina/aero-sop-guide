@@ -1613,6 +1613,5 @@ document.addEventListener('keydown', function(ev){
   }
 });
 </script>
-<script src="assets/shots.js"></script>
-<script>(function(){var m=window.AERO_SHOTS||{};document.querySelectorAll("img[data-shot]").forEach(function(i){var u=m[i.getAttribute("data-shot")];if(u)i.src=u;});})();</script>
+<script>document.querySelectorAll("img[data-shot]").forEach(function(i){i.src='assets/img/'+i.getAttribute("data-shot");});</script>
 </body></html>
