@@ -1540,7 +1540,11 @@ function showClip(a, b, label){
     lbvid.preload = 'auto';
     lbvid.muted = true;
     lbvid.src = buildVideoURL();
-    lbvid.onloadedmetadata = function(){ if (clip) lbvid.currentTime = clip.a; };
+    lbvid.onloadedmetadata = function(){
+      if (clip) lbvid.currentTime = clip.a;
+      var q = lbvid.play();
+      if (q && q.then) q.then(function(){ document.getElementById('lbstart').style.display = 'none'; }).catch(function(){});
+    };
     lbvid.onerror = function(){
       lberr.style.display = 'block';
       lberr.textContent = '视频片段加载失败。本文件已内嵌视频，不应依赖外部文件；若仍失败，请改用 Chrome 或 Edge 打开本文件，或点击「查看截图」查看该镜头的静态画面。';
